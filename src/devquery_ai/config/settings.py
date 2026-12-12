@@ -1,0 +1,32 @@
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=PROJECT_ROOT / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    app_name: str = "DevQuery AI"
+    app_env: str = "development"
+    log_level: str = "INFO"
+    api_host: str = "127.0.0.1"
+    api_port: int = 8000
+
+    llm_model: str | None = None
+    embedding_model: str | None = None
+    openai_api_key: str | None = None
+
+    data_directory: Path = PROJECT_ROOT / "data"
+    chroma_persist_directory: Path = PROJECT_ROOT / "data" / "chroma"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

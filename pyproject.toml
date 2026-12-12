@@ -1,0 +1,50 @@
+[project]
+name = "devquery-ai"
+version = "0.1.0"
+description = "A source-grounded technical documentation assistant powered by RAG"
+readme = "README.md"
+authors = [
+    { name = "Balaji S", email = "balajis2002bs@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "chromadb>=1.5.9",
+    "fastapi>=0.166.0",
+    "langchain>=1.5.3",
+    "langchain-chroma>=1.2.0",
+    "langchain-community>=0.4.2",
+    "langchain-core>=1.9.3",
+    "langchain-openai>=1.8.8",
+    "langchain-text-splitters>=1.2.0",
+    "markdownify>=1.2.4",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.12.0",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "streamlit>=1.68.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[project.scripts]
+devquery-ai = "devquery_ai:main"
+devquery-ingest = "devquery_ai.ingestion.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.0.0",
+    "ruff>=0.14.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"

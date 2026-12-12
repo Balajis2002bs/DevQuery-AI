@@ -1,0 +1,11 @@
+[
+  {
+    "library": "Python",
+    "version": "3.13",
+    "urls": [
+      "https://docs.python.org/3.13/library/index.html"
+    ],
+    "local_files": [],
+    "content_type": "api-reference"
+  }
+]

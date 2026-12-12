@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+myenv/
+venv/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+
+# Generated project data
+data/chroma/
+data/raw/*
+data/processed/*
+data/evaluation/*
+!data/**/.gitkeep
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
