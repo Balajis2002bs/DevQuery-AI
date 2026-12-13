@@ -18,3 +18,4 @@ class DocumentChunk(BaseModel):
     section_title: str
     content_type: str
     source_hash: str
+    distance: float | None = None

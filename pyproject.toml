@@ -29,6 +29,7 @@ dependencies = [
 [project.scripts]
 devquery-ai = "devquery_ai:main"
 devquery-ingest = "devquery_ai.ingestion.cli:main"
+devquery-index = "devquery_ai.ingestion.index_cli:main"
 
 [dependency-groups]
 dev = [

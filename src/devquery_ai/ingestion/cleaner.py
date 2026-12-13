@@ -13,6 +13,23 @@ REMOVED_TAGS = (
 )
 
 
+def normalize_text(text: str) -> str:
+    if not any(marker in text for marker in ("Â", "â", "Ã")):
+        return text
+
+    for _ in range(2):
+        try:
+            text = text.encode("latin-1").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            try:
+                text = text.encode("cp1252").decode("utf-8")
+            except (UnicodeEncodeError, UnicodeDecodeError):
+                break
+
+    text = text.replace("Ã‚Â", "").replace("Â", "")
+    return text.strip()
+
+
 def clean_html(html: str) -> tuple[str, str]:
     soup = BeautifulSoup(html, "html.parser")
 
@@ -37,4 +54,4 @@ def clean_html(html: str) -> tuple[str, str]:
     markdown = markdownify(str(content_root), heading_style="ATX")
     markdown = "\n".join(line.rstrip() for line in markdown.splitlines()).strip()
 
-    return markdown, title
+    return normalize_text(markdown), normalize_text(title)

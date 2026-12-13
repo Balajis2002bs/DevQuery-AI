@@ -2,7 +2,7 @@
 
 > An intelligent technical documentation assistant powered by Retrieval-Augmented Generation (RAG).
 
-**Project status:** Phase 2 complete; RAG implementation in progress
+**Project status:** Phase 3 complete; retrieval and RAG implementation in progress
 
 ## Development Setup
 
@@ -29,6 +29,12 @@ uv run devquery-ingest
 
 # Ingest one source by library name
 uv run devquery-ingest --source Python
+
+# Build or update the persistent ChromaDB index
+uv run devquery-index
+
+# Delete and recreate the index from processed chunks
+uv run devquery-index --recreate
 ```
 
 API documentation is available at `http://127.0.0.1:8000/docs` while the server is running. The health endpoint is available at `http://127.0.0.1:8000/health`.

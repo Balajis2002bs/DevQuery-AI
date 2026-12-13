@@ -19,8 +19,16 @@ class Settings(BaseSettings):
     api_host: str = "127.0.0.1"
     api_port: int = 8000
 
-    llm_model: str | None = None
-    embedding_model: str | None = None
+    llm_provider: str = "openrouter"
+    llm_model: str = "openai/gpt-4o-mini"
+    embedding_provider: str = "openrouter"
+    embedding_model: str = "openai/text-embedding-3-small"
+    embedding_dimensions: int = 1536
+
+    openrouter_api_key: str | None = None
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+
+    # Backward-compatible name for existing local configurations.
     openai_api_key: str | None = None
 
     data_directory: Path = PROJECT_ROOT / "data"
