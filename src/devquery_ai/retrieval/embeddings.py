@@ -22,6 +22,8 @@ class HashEmbeddingProvider(EmbeddingProvider):
         if dimensions < 1:
             raise ValueError("dimensions must be greater than zero")
         self.dimensions = dimensions
+        self.model = "deterministic-hash"
+        self.provider_name = "hash"
 
     def embed_documents(self, texts: list[str]) -> list[list[float]]:
         return [self._embed(text) for text in texts]
@@ -57,7 +59,14 @@ class OpenAIEmbeddingProvider(EmbeddingProvider):
     ) -> None:
         from langchain_openai import OpenAIEmbeddings
 
-        kwargs: dict[str, object] = {"model": model}
+        self.model = model
+        self.dimensions = dimensions or 0
+        self.provider_name = "openrouter" if base_url else "openai"
+
+        kwargs: dict[str, object] = {
+            "model": model,
+            "check_embedding_ctx_length": True,
+        }
         if api_key:
             kwargs["api_key"] = api_key
         if dimensions:

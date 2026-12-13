@@ -2,7 +2,7 @@
 
 > An intelligent technical documentation assistant powered by Retrieval-Augmented Generation (RAG).
 
-**Project status:** Phase 3 complete; retrieval and RAG implementation in progress
+**Project status:** Phase 3 ✅ complete; retrieval and RAG implementation in progress
 
 ## Development Setup
 
@@ -38,6 +38,48 @@ uv run devquery-index --recreate
 ```
 
 API documentation is available at `http://127.0.0.1:8000/docs` while the server is running. The health endpoint is available at `http://127.0.0.1:8000/health`.
+
+### OpenRouter setup
+
+Create `.env` from `.env.example`, then configure hosted models:
+
+```dotenv
+LLM_PROVIDER=openrouter
+LLM_MODEL=openai/gpt-4o-mini
+EMBEDDING_PROVIDER=openrouter
+EMBEDDING_MODEL=openai/text-embedding-3-small
+EMBEDDING_DIMENSIONS=1536
+OPENROUTER_API_KEY=your_openrouter_api_key
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
+```
+
+Never commit `.env`. Recreate the index whenever the embedding model or dimensions change:
+
+```powershell
+uv run devquery-index --recreate
+```
+
+The embedding client enables `check_embedding_ctx_length=True`, so LangChain validates and chunks embeddings at the configured `embedding_ctx_length` (8191 tokens by default).
+
+### Phase 3 verified index run
+
+```text
+$ uv run devquery-index --recreate
+Indexed 223 chunks into E:\DevQuery_ai\data\chroma (collection: devquery_docs)
+```
+
+Collection metadata after the run:
+
+```json
+{
+  "embedding_provider": "openrouter",
+  "embedding_model": "openai/text-embedding-3-small",
+  "embedding_dimensions": 1536,
+  "hnsw:space": "cosine"
+}
+```
+
+Pandas-filtered smoke test returned results from `https://pandas.pydata.org/docs/user_guide/missing_data.html` for the query “missing values in a dataframe”.
 
 `pyproject.toml` and `uv.lock` are the primary dependency sources. `requirements.txt` is generated from uv for compatibility with tools that require it:
 

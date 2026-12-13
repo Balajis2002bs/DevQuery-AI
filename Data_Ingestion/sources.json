@@ -7,5 +7,25 @@
     ],
     "local_files": [],
     "content_type": "api-reference"
+  },
+  {
+    "library": "Pandas",
+    "version": "2.3",
+    "urls": [
+      "https://pandas.pydata.org/docs/user_guide/missing_data.html",
+      "https://pandas.pydata.org/docs/user_guide/groupby.html"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "FastAPI",
+    "version": "0.115",
+    "urls": [
+      "https://fastapi.tiangolo.com/tutorial/first-steps/",
+      "https://fastapi.tiangolo.com/tutorial/path-params/"
+    ],
+    "local_files": [],
+    "content_type": "tutorial"
   }
 ]

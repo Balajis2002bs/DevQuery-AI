@@ -61,3 +61,12 @@ def test_hosted_embedding_requires_model_and_api_key() -> None:
 def test_unsupported_embedding_provider() -> None:
     with pytest.raises(ValueError, match="Unsupported embedding provider"):
         create_embedding_provider(provider="unknown")
+
+
+def test_embedding_metadata_mismatch_fails_fast(tmp_path) -> None:
+    original = ChromaIndexer(tmp_path / "chroma", HashEmbeddingProvider(dimensions=384))
+    original.index_chunks([chunk("one", "Python", "3.13", "Python docs")], recreate=True)
+
+    mismatched = ChromaIndexer(tmp_path / "chroma", HashEmbeddingProvider(dimensions=256))
+    with pytest.raises(ValueError, match="Embedding configuration mismatch"):
+        mismatched.index_chunks([chunk("two", "Python", "3.13", "More docs")])

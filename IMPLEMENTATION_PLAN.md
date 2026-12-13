@@ -87,7 +87,7 @@ DevQuery_ai/
 - Re-ingestion does not create duplicate logical records.
 - Every chunk contains enough metadata for citation.
 
-## 4. Phase 3: Embeddings and Vector Storage
+## 4. Phase 3: Embeddings and Vector Storage — ✅ Completed
 
 **Goal:** Index processed documentation in ChromaDB.
 

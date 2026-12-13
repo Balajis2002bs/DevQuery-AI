@@ -18,11 +18,37 @@ class ChromaIndexer:
         self.persist_directory.mkdir(parents=True, exist_ok=True)
         self.embedding_provider = embedding_provider
         self.collection_name = collection_name
-        self.client = chromadb.PersistentClient(path=str(self.persist_directory))
+        self.client = chromadb.PersistentClient(path=str(persist_directory))
         self.collection = self.client.get_or_create_collection(
             name=collection_name,
-            metadata={"hnsw:space": "cosine"},
+            metadata=self._collection_metadata(),
         )
+
+    def _collection_metadata(self) -> dict[str, str | int]:
+        return {
+            "hnsw:space": "cosine",
+            "embedding_provider": getattr(self.embedding_provider, "provider_name", "unknown"),
+            "embedding_model": getattr(self.embedding_provider, "model", "unknown"),
+            "embedding_dimensions": getattr(self.embedding_provider, "dimensions", 0),
+        }
+
+    def validate_collection_metadata(self) -> None:
+        actual = self.collection.metadata or {}
+        expected = self._collection_metadata()
+        mismatches = {
+            key: (actual.get(key), expected[key])
+            for key in ("embedding_provider", "embedding_model", "embedding_dimensions")
+            if key in actual and actual[key] != expected[key]
+        }
+        if mismatches:
+            details = ", ".join(
+                f"{key}=existing:{existing!r}, requested:{requested!r}"
+                for key, (existing, requested) in mismatches.items()
+            )
+            raise ValueError(
+                "Embedding configuration mismatch; recreate the collection with --recreate. "
+                f"Mismatches: {details}"
+            )
 
     def recreate_collection(self) -> None:
         existing_names = {
@@ -33,12 +59,14 @@ class ChromaIndexer:
             self.client.delete_collection(self.collection_name)
         self.collection = self.client.get_or_create_collection(
             name=self.collection_name,
-            metadata={"hnsw:space": "cosine"},
+            metadata=self._collection_metadata(),
         )
 
     def index_chunks(self, chunks: Sequence[DocumentChunk], recreate: bool = False) -> int:
         if recreate:
             self.recreate_collection()
+        else:
+            self.validate_collection_metadata()
 
         chunks = list(chunks)
         if not chunks:
@@ -104,6 +132,7 @@ class ChromaIndexer:
         library: str | None = None,
         version: str | None = None,
     ) -> list[DocumentChunk]:
+        self.validate_collection_metadata()
         if top_k < 1:
             return []
 
