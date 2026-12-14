@@ -3,29 +3,244 @@
     "library": "Python",
     "version": "3.13",
     "urls": [
-      "https://docs.python.org/3.13/library/index.html"
+      "https://docs.python.org/3.13/library/index.html",
+      "https://docs.python.org/3.13/tutorial/index.html",
+      "https://docs.python.org/3.13/howto/index.html"
     ],
     "local_files": [],
     "content_type": "api-reference"
   },
   {
     "library": "Pandas",
-    "version": "2.3",
+    "version": "2.3.3",
     "urls": [
-      "https://pandas.pydata.org/docs/user_guide/missing_data.html",
-      "https://pandas.pydata.org/docs/user_guide/groupby.html"
+      "https://pandas.pydata.org/pandas-docs/version/2.3.3/user_guide/index.html",
+      "https://pandas.pydata.org/pandas-docs/version/2.3.3/reference/index.html",
+      "https://pandas.pydata.org/pandas-docs/version/2.3.3/user_guide/groupby.html"
     ],
     "local_files": [],
     "content_type": "guide"
   },
   {
     "library": "FastAPI",
-    "version": "0.115",
+    "version": "0.115.14",
     "urls": [
-      "https://fastapi.tiangolo.com/tutorial/first-steps/",
-      "https://fastapi.tiangolo.com/tutorial/path-params/"
+      "https://github.com/fastapi/fastapi/tree/0.115.14/docs/en/docs/tutorial",
+      "https://github.com/fastapi/fastapi/blob/0.115.14/docs/en/docs/tutorial/first-steps.md",
+      "https://github.com/fastapi/fastapi/blob/0.115.14/docs/en/docs/tutorial/path-params.md"
     ],
     "local_files": [],
     "content_type": "tutorial"
+  },
+  {
+    "library": "NumPy",
+    "version": "2.3.5",
+    "urls": [
+      "https://numpy.org/doc/2.3.5/user/index.html",
+      "https://numpy.org/doc/2.3.5/reference/index.html",
+      "https://numpy.org/doc/2.3.5/user/absolute_beginners.html"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "SciPy",
+    "version": "1.16.3",
+    "urls": [
+      "https://docs.scipy.org/doc/scipy-1.16.3/tutorial/index.html",
+      "https://docs.scipy.org/doc/scipy-1.16.3/reference/index.html"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "Matplotlib",
+    "version": "3.10.7",
+    "urls": [
+      "https://matplotlib.org/3.10.7/users/index.html",
+      "https://matplotlib.org/3.10.7/api/index.html",
+      "https://matplotlib.org/3.10.7/plot_types/index.html"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "Seaborn",
+    "version": "0.13.2",
+    "urls": [
+      "https://github.com/mwaskom/seaborn/blob/v0.13.2/doc/tutorial.rst",
+      "https://github.com/mwaskom/seaborn/blob/v0.13.2/doc/api.rst"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "Statsmodels",
+    "version": "0.14.5",
+    "urls": [
+      "https://www.statsmodels.org/v0.14.5/index.html",
+      "https://www.statsmodels.org/v0.14.5/user-guide.html",
+      "https://www.statsmodels.org/v0.14.5/examples/index.html"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "Scikit-learn",
+    "version": "1.7.2",
+    "urls": [
+      "https://scikit-learn.org/1.7/user_guide.html",
+      "https://scikit-learn.org/1.7/modules/classes.html",
+      "https://scikit-learn.org/1.7/tutorial/index.html"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "PyTorch",
+    "version": "2.9.1",
+    "urls": [
+      "https://docs.pytorch.org/docs/2.9.1/",
+      "https://github.com/pytorch/tutorials/tree/v2.9.1/beginner_source/basics",
+      "https://github.com/pytorch/vision/tree/v0.24.1/docs"
+    ],
+    "local_files": [],
+    "content_type": "tutorial"
+  },
+  {
+    "library": "TensorFlow",
+    "version": "2.20.0",
+    "urls": [
+      "https://www.tensorflow.org/versions/r2.20/api_docs/python/tf",
+      "https://github.com/tensorflow/docs/blob/r2.20/site/en/guide/index.md",
+      "https://github.com/tensorflow/docs/tree/r2.20/site/en/tutorials"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "Transformers",
+    "version": "4.57.1",
+    "urls": [
+      "https://github.com/huggingface/transformers/tree/v4.57.1/docs/source/en",
+      "https://huggingface.co/docs/transformers/v4.57.1/en/index",
+      "https://huggingface.co/docs/transformers/v4.57.1/en/tasks/sequence_classification"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "LangChain",
+    "version": "1.0.8",
+    "urls": [
+      "https://github.com/langchain-ai/langchain/tree/langchain==1.0.8/libs/langchain/langchain",
+      "https://github.com/langchain-ai/langchain/blob/langchain==1.0.8/libs/langchain/README.md"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "LangGraph",
+    "version": "1.0.3",
+    "urls": [
+      "https://github.com/langchain-ai/langgraph/tree/1.0.3/docs/docs",
+      "https://github.com/langchain-ai/langgraph/blob/1.0.3/docs/docs/concepts/index.md"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "LangSmith",
+    "version": "0.4.46",
+    "urls": [
+      "https://github.com/langchain-ai/langsmith-sdk/tree/v0.4.46/python",
+      "https://github.com/langchain-ai/langsmith-sdk/blob/v0.4.46/python/README.md"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "ChromaDB",
+    "version": "1.5.9",
+    "urls": [
+      "https://github.com/chroma-core/chroma/tree/1.5.9/docs/docs",
+      "https://github.com/chroma-core/chroma/blob/1.5.9/README.md"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "FAISS",
+    "version": "1.13.1",
+    "urls": [
+      "https://github.com/facebookresearch/faiss/tree/v1.13.1",
+      "https://github.com/facebookresearch/faiss/wiki/Getting-started"
+    ],
+    "local_files": [],
+    "content_type": "reference"
+  },
+  {
+    "library": "Jupyter",
+    "version": "7.4.7",
+    "urls": [
+      "https://github.com/jupyter/notebook/tree/v7.4.7/docs",
+      "https://jupyter-notebook.readthedocs.io/en/v7.4.7/notebook.html"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "pytest",
+    "version": "9.0.2",
+    "urls": [
+      "https://docs.pytest.org/en/9.0.2/getting-started.html",
+      "https://docs.pytest.org/en/9.0.2/how-to/index.html",
+      "https://docs.pytest.org/en/9.0.2/reference/reference.html"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "Requests",
+    "version": "2.32.5",
+    "urls": [
+      "https://requests.readthedocs.io/en/v2.32.5/user/quickstart/",
+      "https://requests.readthedocs.io/en/v2.32.5/api/",
+      "https://requests.readthedocs.io/en/v2.32.5/user/advanced/"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "Pydantic",
+    "version": "2.12.5",
+    "urls": [
+      "https://docs.pydantic.dev/v2.12.5/concepts/models/",
+      "https://docs.pydantic.dev/v2.12.5/api/base_model/",
+      "https://docs.pydantic.dev/v2.12.5/concepts/validators/"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "SQLAlchemy",
+    "version": "2.0.44",
+    "urls": [
+      "https://docs.sqlalchemy.org/en/20/tutorial/index.html",
+      "https://docs.sqlalchemy.org/en/20/orm/index.html",
+      "https://docs.sqlalchemy.org/en/20/core/index.html"
+    ],
+    "local_files": [],
+    "content_type": "guide"
+  },
+  {
+    "library": "Streamlit",
+    "version": "1.51.0",
+    "urls": [
+      "https://github.com/streamlit/docs/tree/1.51.0/content/develop",
+      "https://github.com/streamlit/docs/blob/1.51.0/content/develop/api-reference.md"
+    ],
+    "local_files": [],
+    "content_type": "guide"
   }
 ]

@@ -32,3 +32,5 @@ def test_normalize_text_removes_mojibake() -> None:
 
 def test_normalize_text_recovers_utf8_characters() -> None:
     assert normalize_text("The Python standard library[Â¶]") == "The Python standard library[¶]"
+
+    

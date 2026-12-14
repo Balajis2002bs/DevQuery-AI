@@ -16,7 +16,7 @@ def test_loader_requests_utf8_decoding(monkeypatch, tmp_path) -> None:
     def mock_get(*args, **kwargs):
         return response
 
-    monkeypatch.setattr("devquery_ai.ingestion.loader.requests.get", mock_get)
+    monkeypatch.setattr("devquery_ai.ingestion.loader.requests.Session.get", mock_get)
 
     loader = DocumentationLoader(tmp_path)
     source = DocumentationSource(library="Python", version="3.13", urls=["https://example.com/docs"])

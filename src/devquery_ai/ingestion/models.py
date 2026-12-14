@@ -16,6 +16,7 @@ class DocumentChunk(BaseModel):
     version: str
     source_url: str
     section_title: str
+    parent_section: str | None = None
     content_type: str
     source_hash: str
     distance: float | None = None

@@ -2,7 +2,7 @@
 
 > An intelligent technical documentation assistant powered by Retrieval-Augmented Generation (RAG).
 
-**Project status:** Phase 3 ✅ complete; retrieval and RAG implementation in progress
+**Project status:** Phase 4 ✅ complete; API and UI implementation in progress
 
 ## Development Setup
 
@@ -113,15 +113,12 @@ DevQuery AI aims to address these challenges by developing a RAG-based technical
 
 | Category | Libraries |
 | --- | --- |
-| Programming | Python |
-| Data analysis | Pandas, NumPy |
+| Python development | Python, FastAPI, pytest, Requests, Pydantic, SQLAlchemy, Jupyter, Streamlit |
+| Data analysis | Pandas, NumPy, SciPy, Matplotlib, Seaborn, Statsmodels |
 | Machine learning | Scikit-learn |
-| Deep learning | PyTorch |
-| Generative AI | LangChain |
+| Deep learning | PyTorch, TensorFlow |
+| Generative AI | Transformers, LangChain, LangGraph, LangSmith |
 | Vector search | ChromaDB, FAISS |
-| Agentic AI | LangGraph |
-| Observability | LangSmith |
-| API development | FastAPI |
 
 ## 4. System Architecture
 

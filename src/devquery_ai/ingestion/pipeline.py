@@ -54,13 +54,30 @@ class DocumentationIngestionPipeline:
                     file.write("\n")
 
             manifest_path = self.processed_directory / "manifest.json"
-            manifest = {
+            if manifest_path.exists():
+                try:
+                    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                except json.JSONDecodeError:
+                    manifest = {}
+            else:
+                manifest = {}
+
+            entries = manifest.get("sources")
+            if not isinstance(entries, list):
+                entries = []
+            record = {
                 "library": source.library,
                 "version": source.version,
                 "chunk_count": len(unique_chunks),
                 "output_file": str(output_path),
                 "raw_directory": str(self.raw_directory),
             }
+            entries = [
+                item for item in entries
+                if not (item.get("library") == source.library and item.get("version") == source.version)
+            ]
+            entries.append(record)
+            manifest = {"sources": entries}
             manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
         return all_chunks

@@ -1,0 +1,29 @@
+from devquery_ai.ingestion.models import DocumentChunk
+
+
+class ChunkReranker:
+    """Rank retrieved chunks by distance and remove low-confidence matches."""
+
+    def __init__(self, distance_threshold: float = 0.65) -> None:
+        if not 0 <= distance_threshold <= 2:
+            raise ValueError("distance_threshold must be between 0 and 2")
+        self.distance_threshold = distance_threshold
+
+    def filter_relevant(self, chunks: list[DocumentChunk]) -> list[DocumentChunk]:
+        return [chunk for chunk in chunks if chunk.distance is None or chunk.distance <= self.distance_threshold]
+
+    def rerank(
+        self,
+        query: str,
+        chunks: list[DocumentChunk],
+        limit: int | None = None,
+    ) -> list[DocumentChunk]:
+        del query
+        ranked = self.filter_relevant(chunks)
+        ranked.sort(key=lambda chunk: chunk.distance if chunk.distance is not None else float("inf"))
+        return ranked[:limit] if limit is not None else ranked
+
+    __call__ = rerank
+
+
+Reranker = ChunkReranker

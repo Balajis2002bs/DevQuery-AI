@@ -16,6 +16,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--provider", default=None, help="Embedding provider: hash or openai")
     parser.add_argument("--model", default=None, help="Hosted embedding model")
     parser.add_argument("--recreate", action="store_true", help="Delete and rebuild the collection")
+    parser.add_argument("--batch-size", type=int, default=None, help="Number of chunks per indexing batch")
     return parser
 
 
@@ -38,8 +39,14 @@ def main() -> None:
         api_key=api_key,
         dimensions=settings.embedding_dimensions,
         base_url=settings.openrouter_base_url,
+        retry_attempts=settings.embedding_retry_attempts,
     )
-    indexer = ChromaIndexer(persist_directory, provider, collection_name=args.collection)
+    indexer = ChromaIndexer(
+        persist_directory,
+        provider,
+        collection_name=args.collection,
+        batch_size=args.batch_size or settings.indexing_batch_size,
+    )
 
     jsonl_files = sorted(processed_directory.glob("*-chunks.jsonl"))
     if not jsonl_files:

@@ -34,6 +34,14 @@ class Settings(BaseSettings):
     data_directory: Path = PROJECT_ROOT / "data"
     chroma_persist_directory: Path = PROJECT_ROOT / "data" / "chroma"
 
+    rag_top_k: int = 5
+    rerank_enabled: bool = True
+    retrieval_distance_threshold: float = 0.65
+    min_context_chars: int = 40
+    indexing_batch_size: int = 100
+    embedding_retry_attempts: int = 5
+    llm_timeout_seconds: float = 60.0
+
 
 @lru_cache
 def get_settings() -> Settings:

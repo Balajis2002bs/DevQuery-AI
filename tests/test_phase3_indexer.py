@@ -44,10 +44,9 @@ def test_chroma_reindex_removes_stale_chunks(tmp_path) -> None:
     provider = HashEmbeddingProvider()
     indexer = ChromaIndexer(tmp_path / "chroma", provider)
     indexer.index_chunks([chunk("old", "Python", "3.13", "Old documentation")], recreate=True)
-    indexer.index_chunks([chunk("new", "Python", "3.13", "New documentation")])
+    indexer.upsert_chunks([chunk("new", "Python", "3.13", "New documentation")])
 
-    assert indexer.collection.count() == 1
-    assert indexer.collection.get()["ids"] == ["new"]
+    assert set(indexer.collection.get()["ids"]) == {"old", "new"}
 
 
 def test_hosted_embedding_requires_model_and_api_key() -> None:
@@ -70,3 +69,69 @@ def test_embedding_metadata_mismatch_fails_fast(tmp_path) -> None:
     mismatched = ChromaIndexer(tmp_path / "chroma", HashEmbeddingProvider(dimensions=256))
     with pytest.raises(ValueError, match="Embedding configuration mismatch"):
         mismatched.index_chunks([chunk("two", "Python", "3.13", "More docs")])
+
+
+def test_sync_library_removes_stale_chunks_without_partial_upsert_deleting_data(tmp_path) -> None:
+    provider = HashEmbeddingProvider()
+    indexer = ChromaIndexer(tmp_path / "chroma", provider)
+    indexer.index_chunks([chunk("old", "Python", "3.13", "Old documentation")], recreate=True)
+
+    indexer.upsert_chunks([chunk("new", "Python", "3.13", "New documentation")])
+    assert set(indexer.collection.get()["ids"]) == {"old", "new"}
+
+    indexer.sync_library(
+        [chunk("replacement", "Python", "3.13", "Replacement documentation")],
+        "Python",
+        "3.13",
+    )
+    assert indexer.collection.count() == 1
+    assert indexer.collection.get()["ids"] == ["replacement"]
+
+
+def test_batch_upsert_reuses_embeddings_for_unchanged_chunks(tmp_path) -> None:
+    class CountingProvider(HashEmbeddingProvider):
+        def __init__(self):
+            super().__init__(384)
+            self.document_calls = 0
+
+        def embed_documents(self, texts):
+            self.document_calls += 1
+            return super().embed_documents(texts)
+
+    provider = CountingProvider()
+    indexer = ChromaIndexer(tmp_path / "chroma", provider, batch_size=2)
+    original = chunk("one", "Python", "3.13", "One documentation chunk")
+    second = chunk("two", "Python", "3.13", "Two documentation chunk")
+    indexer.index_chunks([original, second], recreate=True)
+
+    assert provider.document_calls == 1
+    indexer.upsert_chunks([original])
+    assert provider.document_calls == 1
+
+    changed = chunk("three", "Python", "3.13", "Three documentation chunk")
+    indexer.upsert_chunks([changed])
+    assert provider.document_calls == 2
+
+
+def test_partial_upsert_preserves_existing_chunks(tmp_path) -> None:
+    provider = HashEmbeddingProvider()
+    indexer = ChromaIndexer(tmp_path / "chroma", provider)
+    indexer.index_chunks([chunk("old", "Python", "3.13", "Old documentation")], recreate=True)
+    indexer.upsert_chunks([chunk("new", "Python", "3.13", "New documentation")])
+
+    assert set(indexer.collection.get()["ids"]) == {"old", "new"}
+
+
+def test_sync_pandas_preserves_python_and_fastapi(tmp_path) -> None:
+    provider = HashEmbeddingProvider()
+    indexer = ChromaIndexer(tmp_path / "chroma", provider)
+    python = chunk("python", "Python", "3.13", "Python docs")
+    fastapi = chunk("fastapi", "FastAPI", "0.115", "FastAPI docs")
+    pandas_old = chunk("pandas-old", "Pandas", "2.3", "Old pandas docs")
+    indexer.index_chunks([python, fastapi, pandas_old], recreate=True)
+
+    pandas_new = chunk("pandas-new", "Pandas", "2.3", "New pandas docs")
+    indexer.sync_library([pandas_new], "Pandas", "2.3")
+
+    ids = set(indexer.collection.get()["ids"])
+    assert ids == {"python", "fastapi", "pandas-new"}
