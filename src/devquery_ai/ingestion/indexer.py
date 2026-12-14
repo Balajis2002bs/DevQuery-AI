@@ -1,6 +1,6 @@
+import uuid
 from collections.abc import Iterable, Sequence
 from pathlib import Path
-import uuid
 
 import chromadb
 

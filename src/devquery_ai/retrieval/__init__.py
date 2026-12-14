@@ -4,16 +4,16 @@ from devquery_ai.retrieval.embeddings import (
     OpenAIEmbeddingProvider,
     create_embedding_provider,
 )
-from devquery_ai.retrieval.retriever import Retriever, SemanticRetriever
 from devquery_ai.retrieval.reranker import ChunkReranker, Reranker
+from devquery_ai.retrieval.retriever import Retriever, SemanticRetriever
 
 __all__ = [
+    "ChunkReranker",
     "EmbeddingProvider",
     "HashEmbeddingProvider",
     "OpenAIEmbeddingProvider",
-    "create_embedding_provider",
+    "Reranker",
     "Retriever",
     "SemanticRetriever",
-    "ChunkReranker",
-    "Reranker",
+    "create_embedding_provider",
 ]

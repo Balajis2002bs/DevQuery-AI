@@ -45,7 +45,6 @@ class DocumentationChunker:
 
         sections: list[tuple[str, str | None, str]] = []
         stack: dict[int, str] = {}
-        cursor = 0
 
         preamble = markdown[: matches[0].start()].strip()
         if preamble:
@@ -70,7 +69,6 @@ class DocumentationChunker:
             else:
                 parent_section = parent or fallback_title
             sections.append((title, parent_section, body))
-            cursor = end
 
         return sections
 

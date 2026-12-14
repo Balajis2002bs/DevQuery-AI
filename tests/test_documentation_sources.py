@@ -2,7 +2,6 @@ from pathlib import Path
 
 from devquery_ai.ingestion.sources import load_sources
 
-
 SOURCES_PATH = Path(__file__).resolve().parents[1] / "Data_Ingestion" / "sources.json"
 
 

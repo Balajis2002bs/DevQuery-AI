@@ -4,7 +4,6 @@ from devquery_ai.generation.prompts import (
     FALLBACK_ANSWER,
     PROVIDER_ERROR_ANSWER,
     build_grounded_prompt,
-    build_grounded_messages,
     format_context,
     validate_citations,
 )
