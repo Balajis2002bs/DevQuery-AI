@@ -19,18 +19,46 @@ def test_sources_endpoint_exposes_registered_hierarchy() -> None:
     assert "Distance metrics" in payload["ChromaDB"]["sub_libraries"]
 
 
-def test_query_accepts_submodule_filter() -> None:
+def test_query_accepts_submodule_filter(monkeypatch) -> None:
+    from devquery_ai.api import routes
+
+    class StubChunk:
+        library = "ChromaDB"
+        version = "1.5.9"
+        section_title = "Configure Collections"
+        source_url = "https://docs.trychroma.com/docs/collections/configure.md"
+        content_type = "guide"
+        chunk_id = "cosine-chunk"
+        distance = 0.15
+
+    class StubResult:
+        def __init__(self):
+            self.answer = "Configure the HNSW cosine space."
+            self.sources = [StubChunk.source_url]
+            self.context = [StubChunk()]
+            self.error_type = None
+
+    class StubChain:
+        def answer(self, question, **kwargs):
+            assert question == "How do I configure cosine similarity?"
+            assert kwargs["library"] == "ChromaDB"
+            assert kwargs["submodule"] == "Cosine similarity"
+            assert kwargs["top_k"] == 3
+            return StubResult()
+
+    monkeypatch.setattr(routes, "_build_chain", lambda: StubChain())
+
     response = client.post("/query", json={
         "question": "How do I configure cosine similarity?",
         "library": "ChromaDB",
         "sub_library": "Cosine similarity",
         "top_k": 3,
     })
-    assert response.status_code in {200, 502, 503}
-    if response.status_code == 200:
-        payload = response.json()
-        assert payload["library"] == "ChromaDB"
-        assert payload["sub_library"] == "Cosine similarity"
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["library"] == "ChromaDB"
+    assert payload["sub_library"] == "Cosine similarity"
 
 
 def test_evaluation_dataset_is_loadable() -> None:

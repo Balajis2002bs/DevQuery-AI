@@ -215,8 +215,6 @@ def query(request: QueryRequest) -> QueryResponse:
     if history:
         prior = history[-1]
         question = f"Previous question: {prior['question']}\nPrevious answer: {prior['answer']}\nFollow-up question: {question}"
-    if request.sub_library:
-        question = f"Focus area: {request.sub_library}\nMain library: {request.library or 'No library filter'}\n{question}"
 
     try:
         chain = _build_chain()
