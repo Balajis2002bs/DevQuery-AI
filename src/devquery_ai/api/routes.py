@@ -1,15 +1,83 @@
-from fastapi import APIRouter, HTTPException
+import json
+import uuid
+from functools import lru_cache
 
-from devquery_ai.api.schemas import QueryRequest, QueryResponse
+import chromadb
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Query
+
+from devquery_ai.api.schemas import (
+    IngestionStatusResponse,
+    IngestRequest,
+    IngestResponse,
+    QueryRequest,
+    QueryResponse,
+    SourceCitation,
+    SourceResponse,
+)
+from devquery_ai.api.taxonomy import get_sublibraries
 from devquery_ai.config.settings import get_settings
+from devquery_ai.exceptions import ConfigurationError, ProviderError, VectorStoreError
 from devquery_ai.generation.llm import create_llm
 from devquery_ai.generation.rag_chain import RAGChain
 from devquery_ai.ingestion.indexer import ChromaIndexer
+from devquery_ai.ingestion.models import DocumentationSource
+from devquery_ai.ingestion.pipeline import DocumentationIngestionPipeline
+from devquery_ai.ingestion.sources import load_sources
 from devquery_ai.retrieval.embeddings import create_embedding_provider
 from devquery_ai.retrieval.reranker import ChunkReranker
 from devquery_ai.retrieval.retriever import SemanticRetriever
 
 router = APIRouter()
+
+# Optional server-side conversational state. It is intentionally bounded and can be replaced
+# by a database or session store in a later deployment phase.
+_conversations: dict[str, list[dict[str, str]]] = {}
+_MAX_CONVERSATION_TURNS = 10
+_MAX_CONVERSATIONS = 100
+
+
+def _source_registry() -> list[DocumentationSource]:
+    settings = get_settings()
+    registry_path = settings.data_directory.parent / "Data_Ingestion" / "sources.json"
+    return load_sources(registry_path)
+
+
+@lru_cache(maxsize=1)
+def _build_chain():
+    settings = get_settings()
+    api_key = settings.openrouter_api_key or settings.openai_api_key
+    provider = create_embedding_provider(
+        provider=settings.embedding_provider,
+        model=settings.embedding_model,
+        api_key=api_key,
+        dimensions=settings.embedding_dimensions,
+        base_url=settings.openrouter_base_url,
+        retry_attempts=settings.embedding_retry_attempts,
+    )
+    indexer = ChromaIndexer(
+        settings.chroma_persist_directory,
+        provider,
+        batch_size=settings.indexing_batch_size,
+    )
+    retriever = SemanticRetriever(indexer, top_k=settings.rag_top_k)
+    reranker = ChunkReranker(settings.retrieval_distance_threshold) if settings.rerank_enabled else None
+
+    llm = None
+    if api_key:
+        llm = create_llm(
+            provider=settings.llm_provider,
+            model=settings.llm_model,
+            api_key=api_key,
+            base_url=settings.openrouter_base_url,
+            timeout_seconds=settings.llm_timeout_seconds,
+        )
+
+    return RAGChain(
+        retriever=retriever,
+        llm=llm,
+        reranker=reranker,
+        min_context_chars=settings.min_context_chars,
+    )
 
 
 @router.get("/health")
@@ -22,41 +90,178 @@ def health() -> dict[str, str]:
     }
 
 
-@router.post("/query", response_model=QueryResponse)
-def query(request: QueryRequest) -> QueryResponse:
-    settings = get_settings()
-    api_key = settings.openrouter_api_key or settings.openai_api_key
-
+@router.get("/sources", response_model=list[SourceResponse])
+def sources(
+    library: str | None = Query(default=None, min_length=1, max_length=100),
+    version: str | None = Query(default=None, min_length=1, max_length=100),
+) -> list[SourceResponse]:
     try:
-        provider = create_embedding_provider(
-            provider=settings.embedding_provider,
-            model=settings.embedding_model,
-            api_key=api_key,
-            dimensions=settings.embedding_dimensions,
-            base_url=settings.openrouter_base_url,
-            retry_attempts=settings.embedding_retry_attempts,
-        )
-        indexer = ChromaIndexer(settings.chroma_persist_directory, provider)
-        retriever = SemanticRetriever(indexer, top_k=settings.rag_top_k)
-        reranker = ChunkReranker(settings.retrieval_distance_threshold) if settings.rerank_enabled else None
+        items = _source_registry()
+        return [
+            SourceResponse(
+                library=item.library,
+                version=item.version,
+                content_type=item.content_type,
+                sub_libraries=get_sublibraries(item.library),
+            )
+            for item in items
+            if (not library or item.library.lower() == library.strip().lower())
+            and (not version or item.version == version.strip())
+        ]
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail={"error": "retrieval_error", "message": str(exc)}) from exc
 
-        llm = None
-        if api_key:
-            llm = create_llm(
-                provider=settings.llm_provider,
-                model=settings.llm_model,
-                api_key=api_key,
-                base_url=settings.openrouter_base_url,
-                timeout_seconds=settings.llm_timeout_seconds,
+
+@router.get("/ingestion/status", response_model=IngestionStatusResponse)
+@router.get("/ingest/status", response_model=IngestionStatusResponse, include_in_schema=False)
+def ingestion_status() -> IngestionStatusResponse:
+    settings = get_settings()
+    registry = _source_registry()
+
+    indexed_chunks = 0
+    sources_indexed = 0
+    manifest_path = settings.data_directory / "processed" / "manifest.json"
+    if manifest_path.exists():
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            entries = manifest.get("sources", [])
+            sources_indexed = len(entries)
+        except json.JSONDecodeError:
+            entries = []
+
+    if settings.chroma_persist_directory.exists():
+        try:
+            client = chromadb.PersistentClient(path=str(settings.chroma_persist_directory))
+            collection = client.get_collection("devquery_docs")
+            indexed_chunks = collection.count()
+        except Exception:  # noqa: BLE001
+            indexed_chunks = 0
+
+    source_count = len(registry)
+    return IngestionStatusResponse(
+        status="ready" if indexed_chunks else "not_indexed",
+        indexed_chunks=indexed_chunks,
+        sources_configured=source_count,
+        sources_indexed=sources_indexed,
+        source_count=source_count,
+        configured_sources=source_count,
+        indexed_sources=sources_indexed,
+    )
+
+
+def _run_ingestion(library: str | None = None) -> None:
+    settings = get_settings()
+    sources = _source_registry()
+    if library:
+        sources = [item for item in sources if item.library.lower() == library.lower()]
+
+    pipeline = DocumentationIngestionPipeline(
+        raw_directory=settings.data_directory / "raw",
+        processed_directory=settings.data_directory / "processed",
+    )
+    all_chunks = []
+    for source in sources:
+        all_chunks.extend(pipeline.ingest_source(source))
+
+    if not all_chunks:
+        return
+
+    api_key = settings.openrouter_api_key or settings.openai_api_key
+    provider = create_embedding_provider(
+        provider=settings.embedding_provider,
+        model=settings.embedding_model,
+        api_key=api_key,
+        dimensions=settings.embedding_dimensions,
+        base_url=settings.openrouter_base_url,
+        retry_attempts=settings.embedding_retry_attempts,
+    )
+    indexer = ChromaIndexer(
+        settings.chroma_persist_directory,
+        provider,
+        batch_size=settings.indexing_batch_size,
+    )
+    indexer.index_chunks(all_chunks)
+
+
+@router.post("/ingest", response_model=IngestResponse)
+def ingest(background_tasks: BackgroundTasks, request: IngestRequest | None = None) -> IngestResponse:
+    if request and request.library:
+        matches = [item for item in _source_registry()
+                   if item.library.lower() == request.library.lower()]
+        if len(matches) != 1:
+            raise HTTPException(
+                status_code=404,
+                detail={"error": "validation_error", "message": f"Unknown library: {request.library}"},
             )
 
-        chain = RAGChain(
-            retriever=retriever,
-            llm=llm,
-            reranker=reranker,
-            min_context_chars=settings.min_context_chars,
+    if background_tasks is None:
+        _run_ingestion(request.library if request else None)
+        return IngestResponse(status="completed", library=request.library if request else None,
+                              message="Documentation ingestion completed")
+
+    background_tasks.add_task(_run_ingestion, request.library if request else None)
+    return IngestResponse(status="accepted", library=request.library if request else None,
+                          message="Documentation ingestion started in the background")
+
+
+@router.post("/query", response_model=QueryResponse)
+def query(request: QueryRequest) -> QueryResponse:
+    conversation_id = request.conversation_id or uuid.uuid4().hex
+    if conversation_id not in _conversations and len(_conversations) >= _MAX_CONVERSATIONS:
+        oldest_id = next(iter(_conversations))
+        _conversations.pop(oldest_id, None)
+    history = _conversations.setdefault(conversation_id, [])
+    question = request.question
+    if history:
+        prior = history[-1]
+        question = f"Previous question: {prior['question']}\nPrevious answer: {prior['answer']}\nFollow-up question: {question}"
+    if request.sub_library:
+        question = f"Focus area: {request.sub_library}\nMain library: {request.library or 'No library filter'}\n{question}"
+
+    try:
+        chain = _build_chain()
+        answer_kwargs = {
+            "library": request.library,
+            "version": request.version,
+        }
+        if request.top_k is not None:
+            answer_kwargs["top_k"] = request.top_k
+        if request.sub_library:
+            answer_kwargs["submodule"] = request.sub_library
+        result = chain.answer(question, **answer_kwargs)
+        citations = [
+            SourceCitation(
+                library=chunk.library,
+                version=chunk.version,
+                section_title=chunk.section_title,
+                source_url=chunk.source_url,
+                content_type=chunk.content_type,
+                chunk_id=chunk.chunk_id,
+                distance=chunk.distance,
+            )
+            for chunk in result.context
+        ]
+
+        history.append({"question": request.question, "answer": result.answer})
+        _conversations[conversation_id] = history[-_MAX_CONVERSATION_TURNS:]
+
+        return QueryResponse(
+            answer=result.answer,
+            sources=result.sources,
+            citations=citations,
+            context=citations,
+            trace=citations,
+            library=request.library,
+            sub_library=request.sub_library,
+            version=request.version,
+            conversation_id=conversation_id,
+            error_type=result.error_type,
         )
-        result = chain.answer(request.question, library=request.library, version=request.version)
-        return QueryResponse(answer=result.answer, sources=result.sources)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail={"error": "validation_error", "message": str(exc)}) from exc
+    except (ProviderError, ConfigurationError) as exc:
+        raise HTTPException(status_code=502, detail={"error": "provider_error", "message": str(exc)}) from exc
+    except VectorStoreError as exc:
+        raise HTTPException(status_code=503, detail={"error": "retrieval_error", "message": str(exc)}) from exc
     except Exception as exc:
-        raise HTTPException(status_code=503, detail=str(exc)) from exc
+        raise HTTPException(status_code=503, detail={"error": "retrieval_error", "message": str(exc)}) from exc

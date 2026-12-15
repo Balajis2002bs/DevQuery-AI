@@ -175,6 +175,10 @@ class ChromaIndexer:
         }
         if chunk.parent_section:
             metadata["parent_section"] = chunk.parent_section
+        if chunk.submodule:
+            metadata["submodule"] = chunk.submodule
+        if chunk.fully_qualified_name:
+            metadata["fully_qualified_name"] = chunk.fully_qualified_name
         return metadata
 
     def _existing_embeddings(self, chunks: Sequence[DocumentChunk]) -> dict[str, list[float]]:
@@ -306,6 +310,7 @@ class ChromaIndexer:
         top_k: int = 5,
         library: str | None = None,
         version: str | None = None,
+        submodule: str | None = None,
     ) -> list[DocumentChunk]:
         self.validate_collection_metadata()
         if top_k < 1:
@@ -318,6 +323,8 @@ class ChromaIndexer:
             conditions["library"] = library
         if version:
             conditions["version"] = version
+        if submodule:
+            query = f"{submodule}: {query}"
         where: dict[str, object] | None = None
         if len(conditions) == 1:
             where = conditions
@@ -346,6 +353,8 @@ class ChromaIndexer:
                 source_url=metadata["source_url"],
                 section_title=metadata["section_title"],
                 parent_section=metadata.get("parent_section"),
+                submodule=metadata.get("submodule"),
+                fully_qualified_name=metadata.get("fully_qualified_name"),
                 content_type=metadata["content_type"],
                 source_hash=metadata["source_hash"],
             )

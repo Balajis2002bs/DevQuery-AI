@@ -1,7 +1,9 @@
 import hashlib
 from pathlib import Path
+from urllib.parse import urljoin, urlparse
 
 import requests
+from bs4 import BeautifulSoup
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
@@ -36,15 +38,12 @@ class DocumentationLoader:
         documents: list[tuple[str, str, str]] = []
 
         for url_value in source.urls:
-            url = str(url_value)
-            try:
-                response = self.session.get(url, timeout=self.timeout_seconds)
-                response.raise_for_status()
-                response.encoding = "utf-8"
-                documents.append((url, response.text, "html"))
-            except requests.RequestException as exc:
-                logger.exception("Failed to fetch documentation URL %s", url)
-                raise DocumentLoadError(f"Failed to fetch documentation URL: {url}") from exc
+            seed_url = str(url_value)
+            if source.recursive_crawl:
+                crawled = self._crawl(seed_url, source.max_crawl_pages)
+            else:
+                crawled = self._fetch_page(seed_url)
+            documents.extend(crawled)
 
         for file_value in source.local_files:
             path = Path(file_value)
@@ -82,3 +81,78 @@ class DocumentationLoader:
         adapter = HTTPAdapter(max_retries=retry_strategy)
         session.mount("http://", adapter)
         session.mount("https://", adapter)
+
+    def _is_invalid_documentation(self, response: requests.Response) -> str | None:
+        text = response.text.lower()
+        markers = (
+            "page not found", "404 not found", "the requested page could not be found",
+            "redirecting", "you are being redirected", "access denied", "page unavailable",
+        )
+        if any(marker in text[:12000] for marker in markers):
+            return "Redirect notice, unavailable page, or not found response"
+
+        soup = BeautifulSoup(response.text, "html.parser")
+        title = soup.title.get_text(" ", strip=True).lower() if soup.title else ""
+        if title in {"404", "404 not found", "page not found", "not found"}:
+            return "Page title indicates an invalid documentation page"
+        if not soup.get_text(" ", strip=True):
+            return "Page contains no readable documentation content"
+        return None
+
+    def _fetch_page(self, url: str) -> list[tuple[str, str, str]]:
+        try:
+            response = self.session.get(url, timeout=self.timeout_seconds)
+            response.raise_for_status()
+            response.encoding = "utf-8"
+        except requests.RequestException as exc:
+            logger.exception("Failed to fetch documentation URL %s", url)
+            raise DocumentLoadError(f"Failed to fetch documentation URL: {url}") from exc
+
+        invalid_reason = self._is_invalid_documentation(response)
+        if invalid_reason:
+            logger.warning("Skipping invalid documentation page %s: %s", response.url, invalid_reason)
+            raise DocumentLoadError(f"Invalid documentation page: {response.url}: {invalid_reason}")
+        history = getattr(response, "history", [])
+        final_url = getattr(response, "url", url) or url
+        if history:
+            logger.info("Documentation URL redirected: %s -> %s", url, final_url)
+        headers = getattr(response, "headers", {})
+        content_type = headers.get("Content-Type", "")
+        suffix = ".md" if final_url.lower().endswith(".md") or "text/markdown" in content_type else "html"
+        return [(final_url, response.text, suffix)]
+
+    def _crawl(self, seed_url: str, max_pages: int) -> list[tuple[str, str, str]]:
+        queue = [seed_url]
+        visited: set[str] = set()
+        documents: list[tuple[str, str, str]] = []
+        seed_host = urlparse(seed_url).netloc.lower()
+
+        while queue and len(visited) < max_pages:
+            url = queue.pop(0)
+            normalized = url.split("#", 1)[0]
+            if normalized in visited:
+                continue
+            visited.add(normalized)
+
+            try:
+                fetched = self._fetch_page(normalized)
+            except DocumentLoadError as exc:
+                logger.warning("Crawl skipped %s: %s", normalized, exc)
+                continue
+
+            for final_url, html, suffix in fetched:
+                documents.append((final_url, html, suffix))
+                soup = BeautifulSoup(html, "html.parser")
+                for anchor in soup.select("a[href]"):
+                    candidate = urljoin(final_url, anchor.get("href", "")).split("#", 1)[0]
+                    parsed = urlparse(candidate)
+                    if parsed.scheme not in {"http", "https"}:
+                        continue
+                    if parsed.netloc.lower() != seed_host:
+                        continue
+                    if candidate in visited or candidate in queue:
+                        continue
+                    queue.append(candidate)
+
+        logger.info("Crawled %d pages for %s", len(documents), seed_url)
+        return documents

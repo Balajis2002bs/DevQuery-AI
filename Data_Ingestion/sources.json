@@ -47,8 +47,8 @@
     "library": "SciPy",
     "version": "1.16.3",
     "urls": [
-      "https://docs.scipy.org/doc/scipy-1.16.3/tutorial/index.html",
-      "https://docs.scipy.org/doc/scipy-1.16.3/reference/index.html"
+      "https://docs.scipy.org/doc/scipy/tutorial/index.html",
+      "https://docs.scipy.org/doc/scipy/reference/index.html"
     ],
     "local_files": [],
     "content_type": "guide"
@@ -68,8 +68,8 @@
     "library": "Seaborn",
     "version": "0.13.2",
     "urls": [
-      "https://github.com/mwaskom/seaborn/blob/v0.13.2/doc/tutorial.rst",
-      "https://github.com/mwaskom/seaborn/blob/v0.13.2/doc/api.rst"
+      "https://seaborn.pydata.org/tutorial.html",
+      "https://seaborn.pydata.org/api.html"
     ],
     "local_files": [],
     "content_type": "guide"
@@ -91,7 +91,7 @@
     "urls": [
       "https://scikit-learn.org/1.7/user_guide.html",
       "https://scikit-learn.org/1.7/modules/classes.html",
-      "https://scikit-learn.org/1.7/tutorial/index.html"
+      "https://scikit-learn.org/1.7/auto_examples/index.html"
     ],
     "local_files": [],
     "content_type": "guide"
@@ -100,9 +100,9 @@
     "library": "PyTorch",
     "version": "2.9.1",
     "urls": [
-      "https://docs.pytorch.org/docs/2.9.1/",
-      "https://github.com/pytorch/tutorials/tree/v2.9.1/beginner_source/basics",
-      "https://github.com/pytorch/vision/tree/v0.24.1/docs"
+      "https://pytorch.org/docs/2.9.1/",
+      "https://pytorch.org/tutorials/beginner/basics/intro.html",
+      "https://github.com/pytorch/vision/tree/main/docs"
     ],
     "local_files": [],
     "content_type": "tutorial"
@@ -111,9 +111,9 @@
     "library": "TensorFlow",
     "version": "2.20.0",
     "urls": [
-      "https://www.tensorflow.org/versions/r2.20/api_docs/python/tf",
-      "https://github.com/tensorflow/docs/blob/r2.20/site/en/guide/index.md",
-      "https://github.com/tensorflow/docs/tree/r2.20/site/en/tutorials"
+      "https://www.tensorflow.org/api_docs/python/tf",
+      "https://www.tensorflow.org/guide",
+      "https://www.tensorflow.org/tutorials"
     ],
     "local_files": [],
     "content_type": "guide"
@@ -133,8 +133,8 @@
     "library": "LangChain",
     "version": "1.0.8",
     "urls": [
-      "https://github.com/langchain-ai/langchain/tree/langchain==1.0.8/libs/langchain/langchain",
-      "https://github.com/langchain-ai/langchain/blob/langchain==1.0.8/libs/langchain/README.md"
+      "https://python.langchain.com/docs/introduction/",
+      "https://github.com/langchain-ai/langchain/blob/master/libs/langchain/README.md"
     ],
     "local_files": [],
     "content_type": "guide"
@@ -143,10 +143,11 @@
     "library": "LangGraph",
     "version": "1.0.3",
     "urls": [
-      "https://github.com/langchain-ai/langgraph/tree/1.0.3/docs/docs",
-      "https://github.com/langchain-ai/langgraph/blob/1.0.3/docs/docs/concepts/index.md"
+      "https://docs.langchain.com/oss/python/langgraph/overview"
     ],
     "local_files": [],
+    "recursive_crawl": true,
+    "max_crawl_pages": 40,
     "content_type": "guide"
   },
   {
@@ -163,10 +164,13 @@
     "library": "ChromaDB",
     "version": "1.5.9",
     "urls": [
-      "https://github.com/chroma-core/chroma/tree/1.5.9/docs/docs",
-      "https://github.com/chroma-core/chroma/blob/1.5.9/README.md"
+      "https://docs.trychroma.com/docs/collections/manage-collections.md",
+      "https://docs.trychroma.com/docs/collections/add-data.md",
+      "https://docs.trychroma.com/docs/collections/configure.md"
     ],
     "local_files": [],
+    "recursive_crawl": false,
+    "max_crawl_pages": 35,
     "content_type": "guide"
   },
   {
@@ -204,9 +208,9 @@
     "library": "Requests",
     "version": "2.32.5",
     "urls": [
-      "https://requests.readthedocs.io/en/v2.32.5/user/quickstart/",
-      "https://requests.readthedocs.io/en/v2.32.5/api/",
-      "https://requests.readthedocs.io/en/v2.32.5/user/advanced/"
+      "https://requests.readthedocs.io/en/2.32.5/user/quickstart/",
+      "https://requests.readthedocs.io/en/2.32.5/api/",
+      "https://requests.readthedocs.io/en/2.32.5/advanced/"
     ],
     "local_files": [],
     "content_type": "guide"
@@ -215,9 +219,9 @@
     "library": "Pydantic",
     "version": "2.12.5",
     "urls": [
-      "https://docs.pydantic.dev/v2.12.5/concepts/models/",
-      "https://docs.pydantic.dev/v2.12.5/api/base_model/",
-      "https://docs.pydantic.dev/v2.12.5/concepts/validators/"
+      "https://docs.pydantic.dev/2.12.5/concepts/models/",
+      "https://docs.pydantic.dev/2.12.5/api/base_model/",
+      "https://docs.pydantic.dev/2.12.5/concepts/validators/"
     ],
     "local_files": [],
     "content_type": "guide"
@@ -237,8 +241,9 @@
     "library": "Streamlit",
     "version": "1.51.0",
     "urls": [
-      "https://github.com/streamlit/docs/tree/1.51.0/content/develop",
-      "https://github.com/streamlit/docs/blob/1.51.0/content/develop/api-reference.md"
+      "https://docs.streamlit.io/develop/api-reference",
+      "https://docs.streamlit.io/develop/concepts",
+      "https://docs.streamlit.io/develop/quick-reference"
     ],
     "local_files": [],
     "content_type": "guide"

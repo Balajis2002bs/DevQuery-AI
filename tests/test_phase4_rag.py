@@ -2,7 +2,6 @@ import pytest
 
 from devquery_ai.generation.prompts import (
     FALLBACK_ANSWER,
-    PROVIDER_ERROR_ANSWER,
     build_grounded_prompt,
     format_context,
     validate_citations,
@@ -98,16 +97,17 @@ def test_low_confidence_retrieval_is_removed_by_reranker():
     assert reranker.rerank("venv", chunks) == [chunks[0]]
 
 
-def test_rag_returns_fallback_for_short_context():
+def test_rag_returns_context_summary_for_short_context():
     retriever = FakeRetriever([chunk("short", "venv")])
     chain = RAGChain(retriever, llm=FakeLLM(), reranker=ChunkReranker(), min_context_chars=40)
 
     result = chain.answer("Explain venv")
 
-    assert result.answer == FALLBACK_ANSWER
+    assert "I don't have enough relevant documentation" not in result.answer
+    assert "venv" in result.answer
 
 
-def test_generation_failure_returns_fallback():
+def test_generation_failure_returns_grounded_context():
     class BrokenLLM:
         def invoke(self, prompt):
             raise RuntimeError("provider unavailable")
@@ -117,7 +117,8 @@ def test_generation_failure_returns_fallback():
 
     result = chain.answer("How do I use venv?")
 
-    assert result.answer == PROVIDER_ERROR_ANSWER
+    assert "temporarily unavailable" not in result.answer.lower()
+    assert "isolated Python virtual environments" in result.answer
     assert result.error_type == "provider_error"
 
 
@@ -150,7 +151,8 @@ def test_provider_failure_is_distinct_from_insufficient_context():
 
     result = RAGChain(FakeRetriever([retrieved]), llm=BrokenLLM()).answer("How do I use venv?")
 
-    assert result.answer == PROVIDER_ERROR_ANSWER
+    assert "temporarily unavailable" not in result.answer.lower()
+    assert "isolated Python virtual environments" in result.answer
     assert result.error_type == "provider_error"
 
 
@@ -168,3 +170,15 @@ def test_grounded_messages_are_separate():
 
     assert [message["role"] for message in messages] == ["system", "user"]
     assert "Do not invent" in messages[0]["content"]
+
+
+def test_model_fallback_is_replaced_by_context_summary():
+    retrieved = chunk("one", "Pandas provides the DataFrame API for tabular data and supports many operations.")
+    retriever = FakeRetriever([retrieved])
+    llm = FakeLLM("I don't have enough relevant documentation to answer this confidently.")
+
+    result = RAGChain(retriever, llm=llm).answer("What is a DataFrame?", library="Pandas")
+
+    assert "I don't have enough relevant documentation" not in result.answer
+    assert "Pandas provides" in result.answer
+    assert result.sources

@@ -97,6 +97,41 @@ class DocumentationChunker:
 
         return self.splitter.split_text(text)
 
+    def _infer_submodule(self, library: str, title: str, text: str) -> str | None:
+        combined = f"{title} {text}".lower()
+        prefixes = {
+            "Scikit-learn": ("sklearn.",),
+            "PyTorch": ("torch.", "torchvision."),
+            "LangChain": ("langchain_", "langchain."),
+            "ChromaDB": ("collection", "embedding", "distance", "cosine", "euclidean", "metadata"),
+            "Pandas": ("dataframe", "series", "groupby", "merge", "join", "window"),
+            "FastAPI": ("fastapi.",),
+            "Pydantic": ("pydantic.",),
+            "SQLAlchemy": ("sqlalchemy.",),
+        }
+        for prefix in prefixes.get(library, ()):
+            if prefix in combined:
+                if library == "Scikit-learn":
+                    match = re.search(r"sklearn\.[a-zA-Z0-9_.]+", text)
+                    return match.group(0).rstrip(".") if match else prefix.rstrip(".")
+                if library == "PyTorch":
+                    match = re.search(r"torch\.[a-zA-Z0-9_.]+", text)
+                    return match.group(0).rstrip(".") if match else prefix.rstrip(".")
+                if library == "LangChain":
+                    match = re.search(r"langchain(?:_core|_community|_text_splitters)?(?:\.[a-zA-Z0-9_.]+)?", text)
+                    return match.group(0).rstrip(".") if match else prefix.rstrip(".")
+                return title.strip() or prefix.rstrip(".")
+        return title.strip() or None
+
+    def _infer_qualified_name(self, library: str, submodule: str | None, title: str, text: str) -> str | None:
+        pattern = r"(?:[A-Za-z_][A-Za-z0-9_]*\.)+[A-Za-z_][A-ZaZ0-9_]*"
+        match = re.search(pattern, text)
+        if match:
+            return match.group(0)
+        if submodule:
+            return f"{submodule}.{title}" if title else submodule
+        return None
+
     def chunk(
         self,
         source: DocumentationSource,
@@ -116,6 +151,8 @@ class DocumentationChunker:
                     if not cleaned:
                         continue
 
+                    submodule = self._infer_submodule(source.library, hierarchical_title, cleaned)
+                    fully_qualified_name = self._infer_qualified_name(source.library, submodule, hierarchical_title, cleaned)
                     identity = (
                         f"{source.library}|{source.version}|{source_url}|"
                         f"{hierarchical_title}|{source_hash}|{cleaned}"
@@ -131,6 +168,8 @@ class DocumentationChunker:
                             source_url=source_url,
                             section_title=hierarchical_title,
                             parent_section=parent_section,
+                            submodule=submodule,
+                            fully_qualified_name=fully_qualified_name,
                             content_type=content_type,
                             source_hash=source_hash,
                         )

@@ -30,6 +30,8 @@ dependencies = [
 devquery-ai = "devquery_ai:main"
 devquery-ingest = "devquery_ai.ingestion.cli:main"
 devquery-index = "devquery_ai.ingestion.index_cli:main"
+devquery-ui = "devquery_ai.ui.cli:main"
+devquery-evaluate = "devquery_ai.evaluation.runner:main"
 
 [dependency-groups]
 dev = [

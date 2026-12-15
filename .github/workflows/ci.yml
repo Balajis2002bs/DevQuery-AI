@@ -1,14 +1,20 @@
-name: CI
+name: CI - Foundation through Phase 5
 
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: devquery-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
+  lint:
+    name: Lint and import checks
     runs-on: ubuntu-latest
 
     steps:
@@ -28,8 +34,198 @@ jobs:
       - name: Install dependencies
         run: uv sync --group dev
 
-      - name: Run tests
-        run: uv run pytest
+      - name: Check formatting and lint
+        run: uv run ruff check src tests
 
-      - name: Run lint
-        run: uv run ruff check .
+      - name: Verify package imports
+        run: uv run python -c "import devquery_ai; import devquery_ai.api.app; import devquery_ai.ui.app"
+
+  phase-1-foundation:
+    name: "Phase 1 - Foundation"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --group dev
+
+      - name: Run settings and health tests
+        run: uv run pytest -q tests/test_settings.py tests/test_health.py --junitxml=test-results-phase1.xml
+
+  phase-2-ingestion:
+    name: "Phase 2 - Documentation ingestion"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --group dev
+
+      - name: Run ingestion tests
+        run: |
+          uv run pytest -q \
+            tests/test_documentation_sources.py \
+            tests/test_ingestion_loader.py \
+            tests/test_ingestion_cleaner.py \
+            tests/test_ingestion_chunker.py \
+            tests/test_ingestion_pipeline.py \
+            --junitxml=test-results-phase2.xml
+
+  phase-3-indexing:
+    name: "Phase 3 - Embeddings and vector storage"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --group dev
+
+      - name: Run indexer and CLI tests
+        run: |
+          uv run pytest -q \
+            tests/test_phase3_indexer.py \
+            tests/test_index_cli.py \
+            --junitxml=test-results-phase3.xml
+
+  phase-4-rag:
+    name: "Phase 4 - Retrieval and RAG"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --group dev
+
+      - name: Run RAG tests
+        run: uv run pytest -q tests/test_phase4_rag.py --junitxml=test-results-phase4.xml
+
+  phase-5-api-ui:
+    name: "Phase 5 - API and UI"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --group dev
+
+      - name: Run Phase 5 tests
+        run: |
+          uv run pytest -q \
+            tests/test_phase5_api.py \
+            tests/test_phase5_retrieval_workflow.py \
+            --junitxml=test-results-phase5.xml
+
+      - name: Start FastAPI smoke server
+        run: |
+          uv run uvicorn devquery_ai.api.app:app --host 127.0.0.1 --port 8000 > uvicorn.log 2>&1 &
+          echo $! > uvicorn.pid
+
+      - name: Wait for FastAPI health check
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if curl --fail --silent http://127.0.0.1:8000/health > health.json; then
+              cat health.json
+              exit 0
+            fi
+            sleep 2
+          done
+          cat uvicorn.log
+          exit 1
+
+      - name: Stop FastAPI smoke server
+        if: always()
+        run: |
+          if [[ -f uvicorn.pid ]]; then
+            kill "$(cat uvicorn.pid)" || true
+          fi
+
+  full-suite:
+    name: Full test suite gate
+    needs:
+      - lint
+      - phase-1-foundation
+      - phase-2-ingestion
+      - phase-3-indexing
+      - phase-4-rag
+      - phase-5-api-ui
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --group dev
+
+      - name: Run complete test suite
+        run: uv run pytest -q --junitxml=test-results-full.xml

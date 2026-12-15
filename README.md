@@ -2,7 +2,7 @@
 
 > An intelligent technical documentation assistant powered by Retrieval-Augmented Generation (RAG).
 
-**Project status:** Phase 4 ✅ complete; API and UI implementation in progress
+**Project status:** Phase 5 ✅ complete; API and UI available
 
 ## Development Setup
 
@@ -24,6 +24,15 @@ uv run pytest
 # Run lint checks
 uv run ruff check .
 
+# Generate the 50-questions-per-library evaluation dataset
+.venv\Scripts\python.exe -m devquery_ai.evaluation.dataset
+
+# Test retrieval across every evaluation question
+.venv\Scripts\python.exe -m devquery_ai.evaluation.runner
+
+# Test complete RAG generation across every evaluation question
+.venv\Scripts\python.exe -m devquery_ai.evaluation.runner --rag-all
+
 # Ingest all configured documentation sources
 uv run devquery-ingest
 
@@ -35,6 +44,9 @@ uv run devquery-index
 
 # Delete and recreate the index from processed chunks
 uv run devquery-index --recreate
+
+# Start the Streamlit chat interface (after starting FastAPI)
+uv run devquery-ui
 ```
 
 API documentation is available at `http://127.0.0.1:8000/docs` while the server is running. The health endpoint is available at `http://127.0.0.1:8000/health`.
