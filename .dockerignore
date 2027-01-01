@@ -1,0 +1,22 @@
+# Local and generated data
+.git
+.github
+.vscode
+.idea
+myenv
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+
+.env
+.env.*
+!.env.example
+
+# The compose setup mounts data persistently
+Dockerfile*
+docker-compose*.yml
+compose*.yml
+smoke_results.json

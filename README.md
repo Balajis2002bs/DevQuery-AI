@@ -559,3 +559,29 @@ The project aims to demonstrate practical skills in RAG architecture, informatio
 **Balaji Sudhakar**
 
 GitHub: https://github.com/Balajis2002bs/
+
+## 10. Docker Deployment
+
+Build and run both services with Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+- FastAPI: http://localhost:8000
+- Streamlit: http://localhost:8501
+- API documentation: http://localhost:8000/docs
+
+The host `data/` directory is mounted into the containers for persistent ChromaDB storage. Configure hosted providers through `.env` or shell environment variables:
+
+```bash
+OPENROUTER_API_KEY=your-key
+LLM_MODEL=google/gemma-4-26b-a4b-it:free
+EMBEDDING_PROVIDER=hash
+```
+
+Stop the containers:
+
+```bash
+docker compose down
+```
