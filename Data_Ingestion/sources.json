@@ -247,5 +247,16 @@
     ],
     "local_files": [],
     "content_type": "guide"
+  },
+  {
+    "library": "uv",
+    "version": "1.51.0",
+    "urls": [
+      "https://docs.astral.sh/uv/"
+      
+    ],
+    "local_files": [],
+    "content_type": "guide"
+    
   }
 ]

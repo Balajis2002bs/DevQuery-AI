@@ -4,6 +4,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from devquery_ai.config.settings import get_settings
+from devquery_ai.evaluation.judge import create_llm_judges
+from devquery_ai.evaluation.metrics import EvaluationPipeline
 from devquery_ai.generation.llm import create_llm
 from devquery_ai.generation.rag_chain import RAGChain
 from devquery_ai.ingestion.indexer import ChromaIndexer
@@ -30,7 +32,14 @@ def evaluate_retrieval(dataset: list[dict], top_k: int = 5) -> dict:
         retry_attempts=settings.embedding_retry_attempts,
     )
     indexer = ChromaIndexer(settings.chroma_persist_directory, provider)
-    retriever = SemanticRetriever(indexer, top_k=top_k)
+    retriever = SemanticRetriever(
+        indexer,
+        top_k=top_k,
+        bm25_enabled=settings.bm25_enabled,
+        semantic_weight=settings.semantic_weight,
+        bm25_weight=settings.bm25_weight,
+        candidate_multiplier=settings.hybrid_candidate_multiplier,
+    )
 
     per_library: dict[str, dict[str, int]] = defaultdict(lambda: {"tested": 0, "matched": 0, "empty": 0})
     failures: list[dict] = []
@@ -77,7 +86,14 @@ def evaluate_rag_smoke(dataset: list[dict]) -> dict:
         retry_attempts=settings.embedding_retry_attempts,
     )
     indexer = ChromaIndexer(settings.chroma_persist_directory, provider)
-    retriever = SemanticRetriever(indexer, top_k=settings.rag_top_k)
+    retriever = SemanticRetriever(
+        indexer,
+        top_k=settings.rag_top_k,
+        bm25_enabled=settings.bm25_enabled,
+        semantic_weight=settings.semantic_weight,
+        bm25_weight=settings.bm25_weight,
+        candidate_multiplier=settings.hybrid_candidate_multiplier,
+    )
     reranker = ChunkReranker(settings.retrieval_distance_threshold) if settings.rerank_enabled else None
     llm = create_llm(settings.llm_provider, settings.llm_model, api_key,
                      settings.openrouter_base_url, timeout_seconds=settings.llm_timeout_seconds)
@@ -115,7 +131,14 @@ def evaluate_rag_all(dataset: list[dict], top_k: int = 10) -> dict:
         retry_attempts=settings.embedding_retry_attempts,
     )
     indexer = ChromaIndexer(settings.chroma_persist_directory, provider)
-    retriever = SemanticRetriever(indexer, top_k=top_k)
+    retriever = SemanticRetriever(
+        indexer,
+        top_k=top_k,
+        bm25_enabled=settings.bm25_enabled,
+        semantic_weight=settings.semantic_weight,
+        bm25_weight=settings.bm25_weight,
+        candidate_multiplier=settings.hybrid_candidate_multiplier,
+    )
     reranker = ChunkReranker(settings.retrieval_distance_threshold) if settings.rerank_enabled else None
     llm = create_llm(settings.llm_provider, settings.llm_model, api_key,
                      settings.openrouter_base_url, timeout_seconds=settings.llm_timeout_seconds)
@@ -146,12 +169,69 @@ def evaluate_rag_all(dataset: list[dict], top_k: int = 10) -> dict:
             "per_library": dict(per_library)}
 
 
+def evaluate_full(dataset: list[dict], top_k: int = 10, offline: bool = False) -> dict:
+    settings = get_settings()
+    api_key = settings.openrouter_api_key or settings.openai_api_key
+    provider = create_embedding_provider(
+        provider=settings.embedding_provider,
+        model=settings.embedding_model,
+        api_key=api_key,
+        dimensions=settings.embedding_dimensions,
+        base_url=settings.openrouter_base_url,
+        retry_attempts=settings.embedding_retry_attempts,
+    )
+    indexer = ChromaIndexer(settings.chroma_persist_directory, provider)
+    retriever = SemanticRetriever(
+        indexer,
+        top_k=top_k,
+        bm25_enabled=settings.bm25_enabled,
+        semantic_weight=settings.semantic_weight,
+        bm25_weight=settings.bm25_weight,
+        candidate_multiplier=settings.hybrid_candidate_multiplier,
+    )
+    llm = None
+    if api_key and not offline:
+        llm = create_llm(settings.llm_provider, settings.llm_model, api_key,
+                         settings.openrouter_base_url, timeout_seconds=settings.llm_timeout_seconds)
+    reranker = ChunkReranker(settings.retrieval_distance_threshold) if settings.rerank_enabled else None
+    chain = RAGChain(retriever, llm=llm, reranker=reranker,
+                     min_context_chars=settings.min_context_chars)
+
+    labeled_dataset = []
+    labels_path = Path("data/evaluation/relevance_labels.json")
+    label_rows = json.loads(labels_path.read_text(encoding="utf-8")) if labels_path.exists() else []
+    labels_by_key = {
+        (row["library"], row["submodule"], row["question"]): set(row["relevant_chunk_ids"])
+        for row in label_rows
+    }
+
+    for item in dataset:
+        row = dict(item)
+        key = (row.get("library"), row.get("submodule"), row.get("question"))
+        explicit_ids = set(row.get("relevant_chunk_ids") or []) or labels_by_key.get(key, set())
+        row["relevant_chunk_ids"] = list(explicit_ids)
+        labeled_dataset.append(row)
+
+    faithfulness_judge, groundedness_judge = create_llm_judges(llm)
+    pipeline = EvaluationPipeline(
+        retriever,
+        chain,
+        faithfulness_judge=faithfulness_judge,
+        groundedness_judge=groundedness_judge,
+    )
+    report = pipeline.evaluate_dataset(labeled_dataset, top_k=top_k)
+    return report.model_dump()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dataset", default="data/evaluation/retrieval_questions.json")
     parser.add_argument("--rag-smoke", action="store_true")
     parser.add_argument("--rag-all", action="store_true")
     parser.add_argument("--output", default="data/evaluation/evaluation_results.json")
+    parser.add_argument("--full", action="store_true")
+    parser.add_argument("--top-k", type=int, default=10)
+    parser.add_argument("--offline", action="store_true", help="Disable hosted generation and LLM judging")
     args = parser.parse_args()
 
     dataset = load_dataset(Path(args.dataset))
@@ -160,6 +240,8 @@ def main() -> None:
         report["rag_smoke"] = evaluate_rag_smoke(dataset)
     if args.rag_all:
         report["rag_all"] = evaluate_rag_all(dataset)
+    if args.full:
+        report["phase6"] = evaluate_full(dataset, top_k=args.top_k, offline=args.offline)
 
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)

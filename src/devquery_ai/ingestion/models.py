@@ -24,3 +24,5 @@ class DocumentChunk(BaseModel):
     content_type: str
     source_hash: str
     distance: float | None = None
+    bm25_score: float | None = None
+    hybrid_score: float | None = None

@@ -34,6 +34,8 @@ class SourceCitation(BaseModel):
     content_type: str
     chunk_id: str
     distance: float | None = None
+    bm25_score: float | None = None
+    hybrid_score: float | None = None
 
 
 class SourceResponse(BaseModel):

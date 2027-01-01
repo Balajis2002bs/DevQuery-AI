@@ -323,8 +323,6 @@ class ChromaIndexer:
             conditions["library"] = library
         if version:
             conditions["version"] = version
-        if submodule:
-            query = f"{submodule}: {query}"
         where: dict[str, object] | None = None
         if len(conditions) == 1:
             where = conditions
@@ -361,6 +359,50 @@ class ChromaIndexer:
             match.distance = distance
             matches.append(match)
         return matches
+
+    def get_chunks(
+        self,
+        library: str | None = None,
+        version: str | None = None,
+        submodule: str | None = None,
+    ) -> list[DocumentChunk]:
+        """Return indexed chunks matching metadata filters for lexical retrieval."""
+        if self.collection.count() == 0:
+            return []
+
+        conditions: dict[str, str] = {}
+        if library:
+            conditions["library"] = library
+        if version:
+            conditions["version"] = version
+
+        where: dict[str, object] | None = None
+        if len(conditions) == 1:
+            where = conditions
+        elif len(conditions) > 1:
+            where = {"$and": [{key: value} for key, value in conditions.items()]}
+
+        result = self.collection.get(where=where, include=["documents", "metadatas"])
+        chunks: list[DocumentChunk] = []
+        for chunk_id, document, metadata in zip(
+            result.get("ids", []),
+            result.get("documents", []),
+            result.get("metadatas", []),
+        ):
+            chunks.append(DocumentChunk(
+                chunk_id=chunk_id,
+                text=document,
+                library=metadata["library"],
+                version=metadata["version"],
+                source_url=metadata["source_url"],
+                section_title=metadata["section_title"],
+                parent_section=metadata.get("parent_section"),
+                submodule=metadata.get("submodule"),
+                fully_qualified_name=metadata.get("fully_qualified_name"),
+                content_type=metadata["content_type"],
+                source_hash=metadata["source_hash"],
+            ))
+        return chunks
 
 
 VectorStoreIndexer = ChromaIndexer

@@ -116,6 +116,12 @@ def render_app() -> None:
                             )
                             if citation.get("distance") is not None:
                                 st.caption(f"Distance: {citation['distance']:.4f} · Chunk: {citation['chunk_id']}")
+                            if citation.get("hybrid_score") is not None:
+                                st.caption(
+                                    f"Hybrid: {citation['hybrid_score']:.6f}"
+                                    + (f" · BM25: {citation['bm25_score']:.4f}" if citation.get("bm25_score") is not None else "")
+                                    + f" · Chunk: {citation['chunk_id']}"
+                                )
                 elif sources:
                     with st.expander("Source links"):
                         for url in sources:

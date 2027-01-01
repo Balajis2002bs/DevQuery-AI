@@ -164,12 +164,8 @@ class RAGChain:
             if reranked:
                 chunks = reranked
 
-        context_chars = sum(len(chunk.text.strip()) for chunk in chunks)
         if not chunks:
             return RAGResult(FALLBACK_ANSWER, self._sources(chunks), chunks, "insufficient_context")
-        if context_chars < self.min_context_chars:
-            summary = self._context_summary(question, chunks)
-            return RAGResult(summary, self._sources(chunks), chunks, "insufficient_context")
 
         messages = build_grounded_messages(question, chunks)
         prompt = messages
@@ -191,6 +187,29 @@ class RAGChain:
                 "not enough relevant documentation" in generated.lower()):
             generated = self._context_summary(question, chunks)
 
+        return RAGResult(validate_citations(generated, sources), sources, chunks)
+
+    def answer_from_context(self, question: str, chunks: list[DocumentChunk]) -> RAGResult:
+        """Generate from already-retrieved and reranked context."""
+        if not question or not question.strip():
+            raise ValueError("question must not be empty")
+
+        if not chunks:
+            return RAGResult(FALLBACK_ANSWER, self._sources(chunks), chunks, "insufficient_context")
+
+        try:
+            generated = self._generate(build_grounded_messages(question, chunks))
+        except GenerationError as exc:
+            logger.warning("Language provider failed: %s", exc)
+            summary = self._context_summary(question, chunks)
+            return RAGResult(summary, self._sources(chunks), chunks, "provider_error")
+
+        sources = self._sources(chunks)
+        if ("I don't have enough relevant documentation" in generated or
+                "temporarily unavailable" in generated.lower() or
+                "not enough relevant documentation" in generated.lower()):
+            generated = self._context_summary(question, chunks)
+            return RAGResult(generated, sources, chunks, "insufficient_context")
         return RAGResult(validate_citations(generated, sources), sources, chunks)
 
     query = answer

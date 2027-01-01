@@ -135,7 +135,7 @@ DevQuery_ai/
 - Insufficient context produces a fallback instead of a fabricated answer.
 - Example questions retrieve documentation for the correct library.
 
-## 6. Phase 5: API and User Interface
+## 6. Phase 5: API and User Interface — ✅ Completed
 
 **Goal:** Expose the RAG pipeline through FastAPI and Streamlit.
 
@@ -159,7 +159,7 @@ DevQuery_ai/
 - API input is validated and errors are consistent.
 - Citations are visible and clickable.
 
-## 7. Phase 6: Evaluation and Quality Improvement
+## 7. Phase 6: Evaluation and Quality Improvement — ✅ Completed
 
 **Goal:** Measure retrieval and answer quality before deployment.
 

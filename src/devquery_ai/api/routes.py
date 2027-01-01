@@ -59,7 +59,14 @@ def _build_chain():
         provider,
         batch_size=settings.indexing_batch_size,
     )
-    retriever = SemanticRetriever(indexer, top_k=settings.rag_top_k)
+    retriever = SemanticRetriever(
+        indexer,
+        top_k=settings.rag_top_k,
+        bm25_enabled=settings.bm25_enabled,
+        semantic_weight=settings.semantic_weight,
+        bm25_weight=settings.bm25_weight,
+        candidate_multiplier=settings.hybrid_candidate_multiplier,
+    )
     reranker = ChunkReranker(settings.retrieval_distance_threshold) if settings.rerank_enabled else None
 
     llm = None
@@ -236,6 +243,8 @@ def query(request: QueryRequest) -> QueryResponse:
                 content_type=chunk.content_type,
                 chunk_id=chunk.chunk_id,
                 distance=chunk.distance,
+                bm25_score=getattr(chunk, "bm25_score", None),
+                hybrid_score=getattr(chunk, "hybrid_score", None),
             )
             for chunk in result.context
         ]

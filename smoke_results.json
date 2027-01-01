@@ -1,0 +1,253 @@
+{
+  "questions": 1150,
+  "per_library": {
+    "Python": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "Pandas": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "NumPy": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "SciPy": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "Matplotlib": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "Seaborn": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "Statsmodels": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "Scikit-learn": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "PyTorch": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "TensorFlow": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "Transformers": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "LangChain": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "LangGraph": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "LangSmith": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "ChromaDB": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "FAISS": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "FastAPI": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "pytest": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "Requests": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "Pydantic": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "SQLAlchemy": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "Jupyter": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    },
+    "Streamlit": {
+      "tested": 50,
+      "matched": 50,
+      "empty": 0
+    }
+  },
+  "submodule_counts": {
+    "Python": {
+      "Core language": 5,
+      "Standard library": 5,
+      "Data types": 5,
+      "Functions": 5,
+      "Classes": 5,
+      "Modules": 5,
+      "venv": 5,
+      "Typing": 5,
+      "Asyncio": 5,
+      "Testing": 5
+    },
+    "Pandas": {
+      "DataFrame": 5,
+      "Series": 5,
+      "GroupBy": 5,
+      "Missing data handling": 5,
+      "Window functions": 5,
+      "Merge and join": 5,
+      "Input/output APIs": 5,
+      "Indexing": 5,
+      "Reshaping": 5,
+      "Time series": 5
+    },
+    "NumPy": {
+      "ndarray": 6,
+      "Array creation": 6,
+      "Indexing": 6,
+      "Broadcasting": 6,
+      "Linear algebra": 6,
+      "Random": 5,
+      "Universal functions": 5,
+      "Statistics": 5,
+      "File I/O": 5
+    },
+    "SciPy": {
+      "Integration": 7,
+      "Optimization": 7,
+      "Linear algebra": 6,
+      "Statistics": 6,
+      "Signal processing": 6,
+      "Sparse matrices": 6,
+      "Spatial data": 6,
+      "Interpolation": 6
+    },
+    "Matplotlib": {
+      "Pyplot": 5,
+      "Axes": 5,
+      "Figures": 5,
+      "Line plots": 5,
+      "Scatter plots": 5,
+      "Bar charts": 5,
+      "Subplots": 5,
+      "Annotations": 5,
+      "Colormaps": 5,
+      "Saving figures": 5
+    },
+    "Seaborn": {
+      "Relational plots": 7,
+      "Distribution plots": 7,
+      "Categorical plots": 6,
+      "Regression plots": 6,
+      "Multi-grid plots": 6,
+      "Themes": 6,
+      "Palettes": 6,
+      "Styling": 6
+    },
+    "Statsmodels": {
+      "OLS": 7,
+      "GLS": 7,
+      "Time series": 6,
+      "Mixed models": 6,
+      "Generalized linear models": 6,
+      "Discrete models": 6,
+      "Robust models": 6,
+      "Diagnostics": 6
+    },
+    "Scikit-learn": {
+      "sklearn.preprocessing": 5,
+      "sklearn.model_selection": 5,
+      "sklearn.metrics": 5,
+      "sklearn.metrics.pairwise": 5,
+      "sklearn.linear_model": 5,
+      "sklearn.ensemble": 5,
+      "sklearn.cluster": 5,
+      "sklearn.pipeline": 5,
+      "sklearn.decomposition": 5,
+      "sklearn.feature_selection": 5
+    },
+    "PyTorch": {
+      "torch": 5,
+      "torch.nn": 5,
+      "torch.optim": 5,
+      "torch.autograd": 5,
+      "torch.utils.data": 5,
+      "torch.nn.functional": 5,
+      "torch.cuda": 5,
+      "torchvision": 5,
+      "Distributed training": 5,
+      "Serialization": 5
+    },
+    "TensorFlow": {
+      "tf.keras": 5,
+      "tf.data": 5,
+      "tf.nn": 5,
+      "tf.linalg": 5,
+      "tf.train": 5,
+      "tf.saved_model": 5,
+      "tf.distribute": 5,
+      "tf.debugging": 5,
+      "tf.image": 5,
+      "tf.io": 5
+    },
+    "Transformers": {
+      "Transformers": 5,
+      "Pipeline": 5,
+      "Pretrained models": 5,
+      "Tokenizers": 5,
+      "Datasets": 5,
+      "Trainer": 5,
+      "TrainingArguments": 5,
+      "PEFT": 5,
+      "Generation": 5,
+      "Model outputs": 5
+    },
+    "LangChain": {
+      "langchain_core": 5,
+      "langchain_community": 5,
+      "langchain_text_splitters": 5,
+      "Document loaders": 5,
+      "Embeddings": 5,
+      "Retrievers": 5,
+      "Vec

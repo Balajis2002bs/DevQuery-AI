@@ -20,7 +20,10 @@ class ChunkReranker:
     ) -> list[DocumentChunk]:
         del query
         ranked = self.filter_relevant(chunks)
-        ranked.sort(key=lambda chunk: chunk.distance if chunk.distance is not None else float("inf"))
+        if any(chunk.hybrid_score is not None for chunk in ranked):
+            ranked.sort(key=lambda chunk: (chunk.hybrid_score or 0.0), reverse=True)
+        else:
+            ranked.sort(key=lambda chunk: chunk.distance if chunk.distance is not None else float("inf"))
         return ranked[:limit] if limit is not None else ranked
 
     __call__ = rerank
