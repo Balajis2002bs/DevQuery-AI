@@ -5,7 +5,6 @@ import re
 
 from devquery_ai.ingestion.models import DocumentChunk
 
-
 _TOKEN_PATTERN = re.compile(r"[A-Za-z0-9_]+(?:\.[A-Za-z0-9_]+)*")
 
 

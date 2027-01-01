@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Callable
+from collections.abc import Callable
 
 from devquery_ai.ingestion.models import DocumentChunk
 
@@ -57,7 +57,7 @@ class LLMJudge:
             if not 0 <= score <= 1:
                 return None
             return score
-        except Exception:
+        except Exception:  # noqa: BLE001 — provider SDK exception types vary
             return None
 
 

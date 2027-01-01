@@ -238,7 +238,7 @@ class EvaluationPipeline:
                        top_k: int = 10, relevant_chunk_ids: set[str] | None = None) -> dict:
         if top_k < max(self.k_values):
             raise ValueError("top_k must cover the largest evaluation cutoff")
-        filters = dict(library=library, version=version, submodule=submodule, top_k=top_k)
+        filters = {"library": library, "version": version, "submodule": submodule, "top_k": top_k}
         chunks, retrieval_ms = measure_latency(self.retriever.retrieve, question, **filters)
 
         reranking_ms = 0.0

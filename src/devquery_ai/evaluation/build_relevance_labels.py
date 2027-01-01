@@ -3,7 +3,6 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 DATASET_PATH = PROJECT_ROOT / "data" / "evaluation" / "retrieval_questions.json"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
