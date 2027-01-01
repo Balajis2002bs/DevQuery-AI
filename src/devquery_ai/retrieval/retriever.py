@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from devquery_ai.ingestion.models import DocumentChunk
-from devquery_ai.retrieval.bm25 import BM25Retriever
+from devquery_ai.retrieval.bm25 import BM25Retriever, tokenize
 
 
 class SemanticRetriever:
@@ -31,6 +31,46 @@ class SemanticRetriever:
         self.bm25_weight = bm25_weight
         self.candidate_multiplier = candidate_multiplier
 
+    @staticmethod
+    def _select_relevant_diverse(
+        chunks: list[DocumentChunk],
+        limit: int,
+    ) -> list[DocumentChunk]:
+        """Remove repeated passages, then cover distinct sections before filling gaps."""
+        unique: list[DocumentChunk] = []
+        seen_texts: list[set[str]] = []
+        for chunk in chunks:
+            tokens = set(tokenize(chunk.text))
+            normalized = " ".join(chunk.text.casefold().split())
+            duplicate = False
+            for existing, existing_tokens in zip(unique, seen_texts):
+                if normalized == " ".join(existing.text.casefold().split()):
+                    duplicate = True
+                    break
+                smaller_size = min(len(tokens), len(existing_tokens))
+                if smaller_size >= 20 and len(tokens & existing_tokens) / smaller_size >= 0.92:
+                    duplicate = True
+                    break
+            if not duplicate:
+                unique.append(chunk)
+                seen_texts.append(tokens)
+
+        selected: list[DocumentChunk] = []
+        deferred: list[DocumentChunk] = []
+        seen_sections: set[tuple[str, str]] = set()
+        for chunk in unique:
+            section = (chunk.source_url, chunk.section_title.casefold())
+            if section not in seen_sections:
+                selected.append(chunk)
+                seen_sections.add(section)
+            else:
+                deferred.append(chunk)
+            if len(selected) >= limit:
+                return selected[:limit]
+
+        selected.extend(deferred[: max(0, limit - len(selected))])
+        return selected
+
     def retrieve(
         self,
         query: str,
@@ -53,12 +93,21 @@ class SemanticRetriever:
         if submodule:
             search_kwargs["submodule"] = submodule
 
-        semantic = self.indexer.search(query=query.strip(), **search_kwargs)
+        retrieval_query = query.strip()
+        if submodule and submodule.casefold() not in retrieval_query.casefold():
+            # UI focus areas are taxonomy labels; indexed submodule metadata is often
+            # inferred API names, so treat this as a soft lexical/semantic hint.
+            retrieval_query = f"{retrieval_query}\nDocumentation focus: {submodule}"
+
+        semantic = self.indexer.search(query=retrieval_query, **search_kwargs)
         if not self.bm25_enabled or not use_hybrid:
-            return semantic[:limit]
+            return self._select_relevant_diverse(semantic, limit)
 
         corpus = corpus_getter(library=library, version=version, submodule=submodule)
-        bm25 = BM25Retriever(corpus).retrieve(query.strip(), top_k=limit * self.candidate_multiplier)
+        bm25 = BM25Retriever(corpus).retrieve(
+            retrieval_query,
+            top_k=limit * self.candidate_multiplier,
+        )
 
         ranked: dict[str, dict[str, object]] = {}
         rrf_k = 60
@@ -84,7 +133,7 @@ class SemanticRetriever:
             fused.append(chunk)
 
         fused.sort(key=lambda chunk: (chunk.hybrid_score or 0.0), reverse=True)
-        return fused[:limit]
+        return self._select_relevant_diverse(fused, limit)
 
     invoke = retrieve
 

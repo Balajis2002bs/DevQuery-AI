@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     rerank_enabled: bool = True
     retrieval_distance_threshold: float = 0.65
     min_context_chars: int = 20
+    rag_max_context_chars: int = 16000
     indexing_batch_size: int = 100
     embedding_retry_attempts: int = 5
     llm_timeout_seconds: float = 60.0

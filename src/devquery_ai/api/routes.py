@@ -1,4 +1,6 @@
+import hashlib
 import json
+import re
 import uuid
 from functools import lru_cache
 
@@ -15,6 +17,7 @@ from devquery_ai.api.schemas import (
     SourceResponse,
 )
 from devquery_ai.api.taxonomy import get_sublibraries
+from devquery_ai.config.logging import get_logger
 from devquery_ai.config.settings import get_settings
 from devquery_ai.exceptions import ConfigurationError, ProviderError, VectorStoreError
 from devquery_ai.generation.llm import create_llm
@@ -28,12 +31,31 @@ from devquery_ai.retrieval.reranker import ChunkReranker
 from devquery_ai.retrieval.retriever import SemanticRetriever
 
 router = APIRouter()
+logger = get_logger(__name__)
 
 # Optional server-side conversational state. It is intentionally bounded and can be replaced
 # by a database or session store in a later deployment phase.
 _conversations: dict[str, list[dict[str, str]]] = {}
+_conversation_scopes: dict[str, tuple[str | None, str | None, str | None]] = {}
 _MAX_CONVERSATION_TURNS = 10
 _MAX_CONVERSATIONS = 100
+_FOLLOW_UP_REFERENCE = re.compile(
+    r"\b(it|they|them|this|that|these|those|former|latter|above|previous|same|"
+    r"another|second|first|both|also|instead)\b|\bwhat about\b|\bhow about\b|"
+    r"\bwhy is that\b|\bshow (?:me )?(?:an )?example\b",
+    re.IGNORECASE,
+)
+
+
+def _scope_key(request: QueryRequest) -> tuple[str | None, str | None, str | None]:
+    return tuple(
+        value.strip().casefold() if value else None
+        for value in (request.library, request.version, request.sub_library)
+    )  # type: ignore[return-value]
+
+
+def _is_follow_up(question: str) -> bool:
+    return bool(_FOLLOW_UP_REFERENCE.search(question))
 
 
 def _source_registry() -> list[DocumentationSource]:
@@ -84,6 +106,7 @@ def _build_chain():
         llm=llm,
         reranker=reranker,
         min_context_chars=settings.min_context_chars,
+        max_context_chars=settings.rag_max_context_chars,
     )
 
 
@@ -214,14 +237,39 @@ def ingest(background_tasks: BackgroundTasks, request: IngestRequest | None = No
 @router.post("/query", response_model=QueryResponse)
 def query(request: QueryRequest) -> QueryResponse:
     conversation_id = request.conversation_id or uuid.uuid4().hex
+    scope = _scope_key(request)
+    previous_scope = _conversation_scopes.get(conversation_id)
+    if previous_scope is not None and previous_scope != scope:
+        logger.info(
+            "Conversation scope changed; starting isolated session previous_scope=%s new_scope=%s",
+            previous_scope,
+            scope,
+        )
+        conversation_id = uuid.uuid4().hex
+
     if conversation_id not in _conversations and len(_conversations) >= _MAX_CONVERSATIONS:
         oldest_id = next(iter(_conversations))
         _conversations.pop(oldest_id, None)
+        _conversation_scopes.pop(oldest_id, None)
     history = _conversations.setdefault(conversation_id, [])
-    question = request.question
-    if history:
-        prior = history[-1]
-        question = f"Previous question: {prior['question']}\nPrevious answer: {prior['answer']}\nFollow-up question: {question}"
+    _conversation_scopes[conversation_id] = scope
+
+    is_follow_up = bool(history and _is_follow_up(request.question))
+    conversation_history = history[-2:] if is_follow_up else []
+    retrieval_query = request.question
+    if is_follow_up:
+        # Use the previous question only to resolve references for retrieval. The previous
+        # answer is kept separate and is never blended into the search query.
+        retrieval_query = f"{history[-1]['question']}\nFollow-up: {request.question}"
+
+    query_fingerprint = hashlib.sha256(request.question.encode("utf-8")).hexdigest()[:12]
+    logger.info(
+        "RAG query received fingerprint=%s session=%s scope=%s follow_up=%s",
+        query_fingerprint,
+        conversation_id[:8],
+        scope,
+        is_follow_up,
+    )
 
     try:
         chain = _build_chain()
@@ -233,7 +281,12 @@ def query(request: QueryRequest) -> QueryResponse:
             answer_kwargs["top_k"] = request.top_k
         if request.sub_library:
             answer_kwargs["submodule"] = request.sub_library
-        result = chain.answer(question, **answer_kwargs)
+        result = chain.answer(
+            request.question,
+            retrieval_query=retrieval_query,
+            conversation_history=conversation_history,
+            **answer_kwargs,
+        )
         citations = [
             SourceCitation(
                 library=chunk.library,
@@ -251,6 +304,13 @@ def query(request: QueryRequest) -> QueryResponse:
 
         history.append({"question": request.question, "answer": result.answer})
         _conversations[conversation_id] = history[-_MAX_CONVERSATION_TURNS:]
+        logger.info(
+            "RAG query completed fingerprint=%s session=%s chunks=%d error_type=%s",
+            query_fingerprint,
+            conversation_id[:8],
+            len(result.context),
+            result.error_type,
+        )
 
         return QueryResponse(
             answer=result.answer,

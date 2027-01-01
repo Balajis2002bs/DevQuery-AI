@@ -10,7 +10,16 @@ class ChunkReranker:
         self.distance_threshold = distance_threshold
 
     def filter_relevant(self, chunks: list[DocumentChunk]) -> list[DocumentChunk]:
-        return [chunk for chunk in chunks if chunk.distance is None or chunk.distance <= self.distance_threshold]
+        # A cosine-distance cutoff is meaningful for pure vector results, but hybrid
+        # results already have a reciprocal-rank score that may include a strong BM25
+        # match. Do not discard those lexical matches using an unrelated distance.
+        return [
+            chunk
+            for chunk in chunks
+            if chunk.hybrid_score is not None
+            or chunk.distance is None
+            or chunk.distance <= self.distance_threshold
+        ]
 
     def rerank(
         self,

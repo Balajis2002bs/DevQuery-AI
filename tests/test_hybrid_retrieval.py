@@ -65,3 +65,45 @@ def test_hybrid_can_be_disabled() -> None:
     retriever = SemanticRetriever(Indexer(), top_k=1, bm25_enabled=False)
 
     assert retriever.retrieve("query") == [expected]
+
+
+def test_retrieval_query_changes_the_result_set():
+    chunks = {
+        "venv": chunk("venv", "Create isolated environments with python -m venv."),
+        "groupby": chunk("groupby", "Use DataFrame.groupby to aggregate rows."),
+    }
+
+    class Indexer:
+        def search(self, query, top_k, library, version, submodule=None):
+            return [chunks["venv"] if "venv" in query else chunks["groupby"]]
+
+    retriever = SemanticRetriever(Indexer(), top_k=1, bm25_enabled=False)
+
+    first = retriever.retrieve("create a venv")
+    second = retriever.retrieve("aggregate rows with groupby")
+
+    assert [item.chunk_id for item in first] == ["venv"]
+    assert [item.chunk_id for item in second] == ["groupby"]
+
+
+def test_retrieval_deduplicates_content_and_covers_distinct_sections():
+    first = chunk("a1", "Shared documentation passage with enough unique tokens for comparison.")
+    duplicate = chunk("a2", "Shared documentation passage with enough unique tokens for comparison.")
+    second = chunk("b1", "Another passage about DataFrame grouping and aggregation behavior.")
+    third = chunk("c1", "A third passage covers missing values and fillna behavior in pandas.")
+    additional_same_section = chunk("a3", "A different detailed passage from the original guide section.")
+    first.section_title = duplicate.section_title = additional_same_section.section_title = "Overview"
+    second.section_title = "GroupBy"
+    third.section_title = "Missing values"
+
+    class Indexer:
+        def search(self, query, top_k, library, version, submodule=None):
+            return [first, duplicate, second, third, additional_same_section]
+
+    retriever = SemanticRetriever(Indexer(), top_k=4, bm25_enabled=False)
+    results = retriever.retrieve("pandas documentation")
+
+    assert len(results) == 4
+    assert len({item.chunk_id for item in results}) == 4
+    assert len({item.section_title for item in results[:3]}) == 3
+    assert "a2" not in {item.chunk_id for item in results}

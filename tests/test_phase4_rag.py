@@ -31,8 +31,8 @@ class FakeRetriever:
         self.chunks = chunks
         self.last_query = None
 
-    def retrieve(self, query, top_k=None, library=None, version=None):
-        self.last_query = (query, top_k, library, version)
+    def retrieve(self, query, top_k=None, library=None, version=None, submodule=None):
+        self.last_query = (query, top_k, library, version, submodule)
         return self.chunks
 
 
@@ -99,7 +99,7 @@ def test_low_confidence_retrieval_is_removed_by_reranker():
 
 def test_rag_returns_context_summary_for_short_context():
     retriever = FakeRetriever([chunk("short", "venv")])
-    chain = RAGChain(retriever, llm=FakeLLM(), reranker=ChunkReranker(), min_context_chars=40)
+    chain = RAGChain(retriever, llm=FakeLLM(), reranker=ChunkReranker(), min_context_chars=1)
 
     result = chain.answer("Explain venv")
 
@@ -172,13 +172,104 @@ def test_grounded_messages_are_separate():
     assert "Do not invent" in messages[0]["content"]
 
 
-def test_model_fallback_is_replaced_by_context_summary():
+def test_model_insufficient_context_is_not_replaced_with_unverified_summary():
     retrieved = chunk("one", "Pandas provides the DataFrame API for tabular data and supports many operations.")
     retriever = FakeRetriever([retrieved])
     llm = FakeLLM("I don't have enough relevant documentation to answer this confidently.")
 
     result = RAGChain(retriever, llm=llm).answer("What is a DataFrame?", library="Pandas")
 
-    assert "I don't have enough relevant documentation" not in result.answer
-    assert "Pandas provides" in result.answer
+    assert result.answer == FALLBACK_ANSWER
+    assert result.error_type == "insufficient_context"
     assert result.sources
+
+
+def test_retrieval_uses_current_question_and_passes_follow_up_context_separately():
+    retrieved = chunk("one", "Pandas fillna replaces missing values with the selected value.")
+    retriever = FakeRetriever([retrieved])
+    llm = FakeLLM("Use `fillna()`.")
+    history = [{"question": "How does fillna work?", "answer": "It fills missing values."}]
+    chain = RAGChain(retriever, llm=llm)
+
+    result = chain.answer(
+        "What about the second option?",
+        retrieval_query="How does fillna work?\nFollow-up: What about the second option?",
+        conversation_history=history,
+    )
+
+    assert retriever.last_query[0] == "How does fillna work?\nFollow-up: What about the second option?"
+    assert "CURRENT QUESTION:\nWhat about the second option?" in llm.prompt[1]["content"]
+    assert "CONVERSATION CONTEXT (reference resolution only; not evidence)" in llm.prompt[1]["content"]
+    assert result.answer.startswith("Use `fillna()`")
+
+
+def test_retrieval_rejects_all_low_confidence_chunks_without_generating():
+    retrieved = chunk("far", "A completely unrelated documentation paragraph.", distance=1.5)
+
+    class MustNotGenerate:
+        def invoke(self, prompt):
+            raise AssertionError("LLM must not receive unsupported evidence")
+
+    result = RAGChain(
+        FakeRetriever([retrieved]),
+        llm=MustNotGenerate(),
+        reranker=ChunkReranker(distance_threshold=0.65),
+    ).answer("How do I configure an unrelated API?")
+
+    assert result.answer == FALLBACK_ANSWER
+    assert result.error_type == "insufficient_context"
+    assert result.context == []
+
+
+def test_provider_fallback_keeps_more_than_four_sections_and_multiple_chunks_per_section():
+    chunks = [
+        chunk(f"section-{index}", f"Evidence for section {index}: " + ("details " * 10))
+        for index in range(1, 7)
+    ]
+    for index, item in enumerate(chunks, start=1):
+        item.section_title = f"Section {index}"
+        item.source_url = f"https://docs.example.com/section-{index}"
+
+    class BrokenLLM:
+        def invoke(self, prompt):
+            raise RuntimeError("provider unavailable")
+
+    result = RAGChain(
+        FakeRetriever(chunks),
+        llm=BrokenLLM(),
+        max_context_chars=10000,
+    ).answer("Summarize these sections")
+
+    assert result.error_type == "provider_error"
+    assert "Section 6" in result.answer
+    assert "Evidence for section 6" in result.answer
+    assert len(result.context) == 6
+
+
+def test_generated_answer_receives_evidence_from_multiple_sections():
+    first = chunk("missing-values", "fillna replaces missing values with a selected value.")
+    second = chunk("interpolate", "interpolate estimates missing values between observations.")
+    first.section_title = "Filling by value"
+    second.section_title = "Interpolation"
+
+    class CombiningLLM:
+        def __init__(self):
+            self.prompt = None
+
+        def invoke(self, prompt):
+            self.prompt = prompt
+            context = prompt[1]["content"]
+            assert "Filling by value" in context
+            assert "Interpolation" in context
+            assert "fillna replaces missing values" in context
+            assert "interpolate estimates missing values" in context
+            return FakeResponse("Use `fillna()` for constants and `interpolate()` for estimates.")
+
+    llm = CombiningLLM()
+    result = RAGChain(FakeRetriever([first, second]), llm=llm).answer(
+        "How can I fill missing values using constants or estimates?"
+    )
+
+    assert "fillna()" in result.answer
+    assert "interpolate()" in result.answer
+    assert [item.chunk_id for item in result.context] == ["missing-values", "interpolate"]
