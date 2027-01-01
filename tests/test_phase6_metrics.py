@@ -71,6 +71,9 @@ def test_relevance_labels_cover_at_least_150_questions() -> None:
     labels = json.loads(path.read_text(encoding="utf-8"))
 
     assert len(labels) >= 150
+    assert all(row["question"].strip() for row in labels)
+    assert all(row["library"] for row in labels)
+    assert all(row["submodule"] for row in labels)
     assert all(row["relevant_chunk_ids"] for row in labels)
 
 

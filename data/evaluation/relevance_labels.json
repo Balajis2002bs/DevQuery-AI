@@ -1,0 +1,1814 @@
+[
+  {
+    "question": "What is Collection configuration in ChromaDB, and when should I use it?",
+    "library": "ChromaDB",
+    "submodule": "Collection configuration",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "7d626f41dc5f8183d78168ea75193887374cf2b379ef80dfcd5f51d97cbd067b",
+      "4d652afbf97551959faf83385fc8680673c44fcb41cd23a74632dbd5dff3c947",
+      "4ebf8c14b1e157fc07564eb2d0d1cb9033eff5682c8ad264ca250cf182be63c5",
+      "7af560ef4f5746b4e90a5272f8fea8883c7f7016e3fc08c82488ca528c946c5d",
+      "2be702a03e91a9b8198312cf8d7ee7e91928964501683ccffb859d4da897b9fd"
+    ]
+  },
+  {
+    "question": "What are common best practices for Persistent clients in ChromaDB?",
+    "library": "ChromaDB",
+    "submodule": "Persistent clients",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "5999ee55742079c2fb74f649141bb820f89d784c59170658b4aa788271bb7595",
+      "ad6cb5b563b2832845e189c66384ad4c0a5814a2b5a9673ab999bdbd8df9b3ff"
+    ]
+  },
+  {
+    "question": "Show a code example for Metadata filtering in ChromaDB.",
+    "library": "ChromaDB",
+    "submodule": "Metadata filtering",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "4af1f5e9e0d0524c19fdca6dd4d41c37837ef33c75a2270c1dc6e00feedcf256",
+      "e4de1d1901ddb538aff5732e62b5be10f887962d19c459d3dd317aa7418f9d57",
+      "71c5fb6be15ade597f38d5eb7fd92c1f6be9b92381a10af28cdf739b097acde8",
+      "dc75a64222ea56532900900e1b972a0542b94877a9389f14f8d0e447f24a0815",
+      "4ebf8c14b1e157fc07564eb2d0d1cb9033eff5682c8ad264ca250cf182be63c5"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Inner product in ChromaDB?",
+    "library": "ChromaDB",
+    "submodule": "Inner product",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "ff2a4b89526c8ef58e3bb5ed77038efb716d44b851837f7c9b3b9158423359aa",
+      "532120b8e82ea737f8f57a10c2674bfb17f6bca73205c9511b73a92054caffbf"
+    ]
+  },
+  {
+    "question": "What are common best practices for Euclidean distance in ChromaDB?",
+    "library": "ChromaDB",
+    "submodule": "Euclidean distance",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "ff2a4b89526c8ef58e3bb5ed77038efb716d44b851837f7c9b3b9158423359aa",
+      "7521fe520766ce880746f2b4db929d2a2773c862e8318751885df9701a662952",
+      "a2e3f7c0d001e93ff0a2a633efa0799f69c2bfb91cf21a73271c51e310fa8ff3",
+      "45f7c3f5c79bc9136cc6285ea281bc82f858dbb61b52756e8877625af674a1f3",
+      "532120b8e82ea737f8f57a10c2674bfb17f6bca73205c9511b73a92054caffbf"
+    ]
+  },
+  {
+    "question": "Show a code example for Distance metrics in ChromaDB.",
+    "library": "ChromaDB",
+    "submodule": "Distance metrics",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "ff2a4b89526c8ef58e3bb5ed77038efb716d44b851837f7c9b3b9158423359aa",
+      "7521fe520766ce880746f2b4db929d2a2773c862e8318751885df9701a662952",
+      "a2e3f7c0d001e93ff0a2a633efa0799f69c2bfb91cf21a73271c51e310fa8ff3",
+      "45f7c3f5c79bc9136cc6285ea281bc82f858dbb61b52756e8877625af674a1f3",
+      "532120b8e82ea737f8f57a10c2674bfb17f6bca73205c9511b73a92054caffbf"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Query and retrieval APIs in ChromaDB?",
+    "library": "ChromaDB",
+    "submodule": "Query and retrieval APIs",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "7976600e5dba5066dc5b2723c15d30f49d0807870ae9e5939ce8669e833e1774",
+      "708342aa3ae35a9cd8dc7f1048a8cd84698a9c9402a1c3f720950d8a5d40e875",
+      "3aa1b726dfec92a386f79145741687aa1ddc6565515a4bd092ea12fbdfa41e17",
+      "cefc3a93d681df066df055ffe15feb3b341e9a968ed3b0721ad6553508a9d23f",
+      "f4b0072ff5b5fe434bb475ad84e172950aec473781c71e602f99dc7e2bc821e5"
+    ]
+  },
+  {
+    "question": "What is IndexFlat in FAISS, and when should I use it?",
+    "library": "FAISS",
+    "submodule": "IndexFlat",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "c2ebe78cceab5e4676e2e35c53d057f51162eaa300d437ecbfe308f688338753",
+      "e15524bbf9965a672d7508a823dc6bb2142ba2157ae5c43c4ddf9b40f9a7e1de",
+      "79223057328f0bbdcc6b31ccbd7d6628a8a27f986356ca32e7dd3f7548ab6de2",
+      "4d529b5b156ae8d77e16eb3a3fe35134587d6062dca6c166a93f0af9ddf23391",
+      "2c13c2fab017aa94fa86fc68affbf52cc0e8cfefdf586f5535c114807b95054d"
+    ]
+  },
+  {
+    "question": "What are common best practices for Product quantization in FAISS?",
+    "library": "FAISS",
+    "submodule": "Product quantization",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "db09737b1d0178853692e72fc2311f53f11deb27ef162d87bd00ee6d46410e43",
+      "f3951af5cf9a07de7f1df42365bcde926f6992d520c820c02addb3030c9dffa4",
+      "0cce8a06a6d8c12307fe7439c584fe27c35081b2db359047438ec21cc1d1f5d1",
+      "b42394bccafe323bf9084bca6b2fdea706bc21f3c751950315b2cf3b17035e79"
+    ]
+  },
+  {
+    "question": "Show a code example for GPU indexes in FAISS.",
+    "library": "FAISS",
+    "submodule": "GPU indexes",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "c2ebe78cceab5e4676e2e35c53d057f51162eaa300d437ecbfe308f688338753",
+      "0cce8a06a6d8c12307fe7439c584fe27c35081b2db359047438ec21cc1d1f5d1",
+      "e15524bbf9965a672d7508a823dc6bb2142ba2157ae5c43c4ddf9b40f9a7e1de",
+      "79223057328f0bbdcc6b31ccbd7d6628a8a27f986356ca32e7dd3f7548ab6de2",
+      "8ede4b48bfd7641ef31348c60cffd7d87ccfd4820c33b17068ffc0d2ac3bd6fd"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Index persistence in FAISS?",
+    "library": "FAISS",
+    "submodule": "Index persistence",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "db09737b1d0178853692e72fc2311f53f11deb27ef162d87bd00ee6d46410e43",
+      "c2ebe78cceab5e4676e2e35c53d057f51162eaa300d437ecbfe308f688338753",
+      "f3951af5cf9a07de7f1df42365bcde926f6992d520c820c02addb3030c9dffa4",
+      "8f3042ddf835b6d855f74e8295bea6fe5b9706846893b62355a470aaead3d6d5",
+      "0cce8a06a6d8c12307fe7439c584fe27c35081b2db359047438ec21cc1d1f5d1"
+    ]
+  },
+  {
+    "question": "What are common best practices for Index persistence in FAISS?",
+    "library": "FAISS",
+    "submodule": "Index persistence",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "db09737b1d0178853692e72fc2311f53f11deb27ef162d87bd00ee6d46410e43",
+      "c2ebe78cceab5e4676e2e35c53d057f51162eaa300d437ecbfe308f688338753",
+      "f3951af5cf9a07de7f1df42365bcde926f6992d520c820c02addb3030c9dffa4",
+      "8f3042ddf835b6d855f74e8295bea6fe5b9706846893b62355a470aaead3d6d5",
+      "0cce8a06a6d8c12307fe7439c584fe27c35081b2db359047438ec21cc1d1f5d1"
+    ]
+  },
+  {
+    "question": "Show a code example for Range search in FAISS.",
+    "library": "FAISS",
+    "submodule": "Range search",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "fb734cf89d0d3f5d1e1058aeeb2b101b8e1b3e1d5dc9c1ead4808631bf5b3333",
+      "a0cb97c6433787e7577e4c8fbe5aaedf92fd65725cc6266ab4c5d2c7952dabdd",
+      "96a2484de800fd33f3a6f12c99e24aefdc0975f74af12d62875d3f0be3ed3bce",
+      "e5c20468ed3ed767c9e85fdbf21692a5a06cf0869b3bbf354f9f565133d49473",
+      "32bd36bdd15bd8814ab2ed2f0c229fea2072eca59b7db535343b7d233a0d8dfa"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Similarity search in FAISS?",
+    "library": "FAISS",
+    "submodule": "Similarity search",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "4ae6b1a23ef2f0b8a529b7b58053f80ec2d491bfa9c535f522af87128b067eb6",
+      "db09737b1d0178853692e72fc2311f53f11deb27ef162d87bd00ee6d46410e43",
+      "8f3042ddf835b6d855f74e8295bea6fe5b9706846893b62355a470aaead3d6d5",
+      "ee18bb6c406005a3e9636401b70b241226a6630802378b43cb1ff21689a8e4c2",
+      "a5f303898cad71fc027e0653d1eaeb35500dd6cf7eceba08c67694e81d299993"
+    ]
+  },
+  {
+    "question": "What is Path operations in FastAPI, and when should I use it?",
+    "library": "FastAPI",
+    "submodule": "Path operations",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "b126aa9daee03755100ff979b323c11d91adb928fb6ff9327cffb3f577fae223",
+      "1876f19dd2d01819ea88c02c6a16c67e3904d74d4bfa19e750ee3f13e69b63b0",
+      "ab52c3ca4ea502039667f3cac683e98e3208365a9e659533b46675097f4efc7a",
+      "4896e7629ea0a1cf7d4462270f69c9cf7b187ad01bca4924bd8297b24002c079",
+      "04a4d02c218c61aaf0c92d3be9445ca7c9d8555c936d334b9323257476786c87"
+    ]
+  },
+  {
+    "question": "What are common best practices for Background tasks in FastAPI?",
+    "library": "FastAPI",
+    "submodule": "Background tasks",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "67ed28ab5a1d3ffb5d8b1336b4d15cc7750b019c670af814a7289fd19a7e161f",
+      "cd5096160dd9e9d2548681441002d2c1aade1b25d390b6f5a72105982da087b9",
+      "62d278a680cb5c9b80f4ad0a5506ed808d8d3c2df460f9d4d55c4fc38f648beb",
+      "abc8e1197500abf6febf2eef9c30929cac16804c3613830d58a31c07355f8b1f",
+      "41eaffc251d262122513222fe1e0e3b412b5a15b39921f53be83b5d8dfb5be8d"
+    ]
+  },
+  {
+    "question": "Show a code example for Middleware in FastAPI.",
+    "library": "FastAPI",
+    "submodule": "Middleware",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "1b89780dc829d73822491d22de3f559b6f96952e8687733184c1dec196491fe8"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Response models in FastAPI?",
+    "library": "FastAPI",
+    "submodule": "Response models",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "e5b95d0816f340bae234b4b6aa7fda55ae9bd9b188ba11a05e85db32d5b81226",
+      "9954f42cdf6a5bcdeadee3c84b505e6c0eb2ace58237d2529186758592c401d9",
+      "7e8a9225f3479c2c3e54e47af1d6194969d43c751646516f7a257ae2818cdcd1",
+      "8bc21ed16eec0cc7061c502e3580b4f92e253b5bcb2f33a16027d757e465d9ed",
+      "5a72017e2ea6b78fe2a5223187ca087a022ff0f223cf08efb9a6ae4295903fdf"
+    ]
+  },
+  {
+    "question": "What are common best practices for Request bodies in FastAPI?",
+    "library": "FastAPI",
+    "submodule": "Request bodies",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "ab52c3ca4ea502039667f3cac683e98e3208365a9e659533b46675097f4efc7a",
+      "c72c401fb0ccbb47de9e6f7b246ba5bfa6113b20c80568add6dbcdbd69f9c370",
+      "ca7944db14c76f1017e10a43d3553dfcf5dcb3b4fcac667293517ef8d1f64e36",
+      "e2fc1aef1e3f47e840b82fbc0c3583ea105f06a8e3a94965387e9972ed1291b4",
+      "39250dab5b840d1f8203f17038a440093e24531711b726848b8b60c21f07ef14"
+    ]
+  },
+  {
+    "question": "Show a code example for Path parameters in FastAPI.",
+    "library": "FastAPI",
+    "submodule": "Path parameters",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "6f4d24d3f4d321273f3a9c4e7de7fb96a00236983cf74dca4d5b9f74e7563e96",
+      "5a72017e2ea6b78fe2a5223187ca087a022ff0f223cf08efb9a6ae4295903fdf",
+      "ca7944db14c76f1017e10a43d3553dfcf5dcb3b4fcac667293517ef8d1f64e36",
+      "138de573cb647d6177dcf88021e6b82b926e9da00228d426196b8a5884d93c0d",
+      "b4f0a9eb0c50404d4fd1c941284d601cbbf01ebd8ead22881be14c44249724de"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Streaming responses in FastAPI?",
+    "library": "FastAPI",
+    "submodule": "Streaming responses",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "7e8a9225f3479c2c3e54e47af1d6194969d43c751646516f7a257ae2818cdcd1",
+      "1ec192839d63d4800b6a6a0746ab7c87bff7c0eda2e4c85f9728dd0acb69609e"
+    ]
+  },
+  {
+    "question": "What is Notebooks in Jupyter, and when should I use it?",
+    "library": "Jupyter",
+    "submodule": "Notebooks",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "154d13c68dcf574c37b64df8402a72a9d0aa626d242fc2a07af39bd4eaf1b735",
+      "0a51b29945ba8449a91df02c5edee5bd28f93b80ac5e11a77860974c97994f7f",
+      "f75b36dca1ae7f6ce2320dde9d40de1a6b4b10482239e91d4709c2d4931c77ca",
+      "80ca4313a14cda68e085ec3de769ecc65b7dd661e7d5c032984f7b0305be92f1",
+      "49d644572927c04bcdc156be417bf33305c4aa2863a0de5caf7b1b2271637d25"
+    ]
+  },
+  {
+    "question": "What are common best practices for IPython in Jupyter?",
+    "library": "Jupyter",
+    "submodule": "IPython",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "49d644572927c04bcdc156be417bf33305c4aa2863a0de5caf7b1b2271637d25",
+      "6d181ec17af752c5e4f8e5311a54196d009fb9191d6f5b38e691f491860d8e05",
+      "c8446fafdeeccd5726da63fdc0909bb30a20b43a0c35c65dab3c2fa9b0a3a44e",
+      "e3919790159d81445bbce12ec27af50a7c3ba69ee5902350b8ca1c2e39f8149c",
+      "f1b3fe12772c11be8a47c2a85babd580272236ce86e209636ccd4885aab08991"
+    ]
+  },
+  {
+    "question": "Show a code example for Export in Jupyter.",
+    "library": "Jupyter",
+    "submodule": "Export",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "c11846078e36915c205c800a18612606307becefca7edc292f939d4de0518337",
+      "e3919790159d81445bbce12ec27af50a7c3ba69ee5902350b8ca1c2e39f8149c"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Notebook UI in Jupyter?",
+    "library": "Jupyter",
+    "submodule": "Notebook UI",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "d92dbf41ba6753a514a65e729b05c8d5d8819a8862d7b33aa0185277be0a2450",
+      "d01195a7002cefb4a48d4299735ee194b291ad2abede35240acf710b03d2ea0a",
+      "7ee3ab78dea983806e970044d39491e7ad9ba95dca34f5a2e3fa3cf4bb9f0b5b",
+      "256d81c7542bc8bcd8afe9d25d930c498fa8a8e87d6f61c1c79f5a3e53a437bf",
+      "14b50c7f8622ce0e5764b92405425a0adc917fa3e7f4b6a389dc740b510fad41"
+    ]
+  },
+  {
+    "question": "What are common best practices for Widgets in Jupyter?",
+    "library": "Jupyter",
+    "submodule": "Widgets",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "63842d5f57854a27d35644dc6760aeb41cc4965f9b16dee1c7fe41b042bf6d1e",
+      "f3e463ab9b9c816f2de0a4e04dbaf39014628219f65010a7fdbfd86b0a6355af",
+      "5149a53185cfe2164ee2622611fed873c86e8075e8cc6f3c149d9d666185bda0"
+    ]
+  },
+  {
+    "question": "Show a code example for Kernels in Jupyter.",
+    "library": "Jupyter",
+    "submodule": "Kernels",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "dcd12e08e4e88152d56fff1b851285e59b365b09bb234f14cfa4c5807e14a0f6"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in File management in Jupyter?",
+    "library": "Jupyter",
+    "submodule": "File management",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "63842d5f57854a27d35644dc6760aeb41cc4965f9b16dee1c7fe41b042bf6d1e",
+      "c04cac94dd69ae3a09bf643fe4d92e8d6f4a9706a75738a06d5525049d71887a",
+      "d01195a7002cefb4a48d4299735ee194b291ad2abede35240acf710b03d2ea0a",
+      "7ee3ab78dea983806e970044d39491e7ad9ba95dca34f5a2e3fa3cf4bb9f0b5b",
+      "c11846078e36915c205c800a18612606307becefca7edc292f939d4de0518337"
+    ]
+  },
+  {
+    "question": "What is langchain_core in LangChain, and when should I use it?",
+    "library": "LangChain",
+    "submodule": "langchain_core",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "638ade0227d6165b568df9dfa2febaa642b2db7d51f6e03dd9f25c81d7596d7b",
+      "84ed859af438ec4d692077cb893d2c30ee981961c1573cbf9358e388a4f32beb",
+      "bfa29ac43dd74282acddbb35c8eb56416e0cd0af42bec7e967955e79fdc310c6",
+      "b5bac4d205ba991c7d33dcf924e05b8a98d6a830e537c16212f956b10a5d8c29",
+      "3f41d23be152eedde9fd41fe4750626f3de9fb307365961c88a1208a8d9c4824"
+    ]
+  },
+  {
+    "question": "What are common best practices for Output parsers in LangChain?",
+    "library": "LangChain",
+    "submodule": "Output parsers",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "6e48b81f08af0aaa427f7cd1a002f312acf4799fbbff421a1bf9a4567895101b"
+    ]
+  },
+  {
+    "question": "Show a code example for Vector stores in LangChain.",
+    "library": "LangChain",
+    "submodule": "Vector stores",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "638ade0227d6165b568df9dfa2febaa642b2db7d51f6e03dd9f25c81d7596d7b",
+      "84ed859af438ec4d692077cb893d2c30ee981961c1573cbf9358e388a4f32beb",
+      "bfa29ac43dd74282acddbb35c8eb56416e0cd0af42bec7e967955e79fdc310c6"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Embeddings in LangChain?",
+    "library": "LangChain",
+    "submodule": "Embeddings",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "e8e7abbce0eb3c5fe391072609ba6f3c5f6e771c0a7cf763ae59297a084adde5"
+    ]
+  },
+  {
+    "question": "What are common best practices for Document loaders in LangChain?",
+    "library": "LangChain",
+    "submodule": "Document loaders",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "638ade0227d6165b568df9dfa2febaa642b2db7d51f6e03dd9f25c81d7596d7b",
+      "84ed859af438ec4d692077cb893d2c30ee981961c1573cbf9358e388a4f32beb",
+      "bfa29ac43dd74282acddbb35c8eb56416e0cd0af42bec7e967955e79fdc310c6",
+      "b5bac4d205ba991c7d33dcf924e05b8a98d6a830e537c16212f956b10a5d8c29",
+      "e066b46de7e9f48002fceab2abc6a99e061a351ba714d680b4f49a817b8ae22a"
+    ]
+  },
+  {
+    "question": "Show a code example for langchain_community in LangChain.",
+    "library": "LangChain",
+    "submodule": "langchain_community",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "ce29b7cb4ba6085bbbe185bbecd43c92bae64c1d706259fe7ef533629ec6963d",
+      "23ccc37c0239133ff7cd5eb15ff56cb194e51eb4ae5c8c94583fb942b7afcfc5",
+      "638ade0227d6165b568df9dfa2febaa642b2db7d51f6e03dd9f25c81d7596d7b",
+      "84ed859af438ec4d692077cb893d2c30ee981961c1573cbf9358e388a4f32beb",
+      "bfa29ac43dd74282acddbb35c8eb56416e0cd0af42bec7e967955e79fdc310c6"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Chains and tools in LangChain?",
+    "library": "LangChain",
+    "submodule": "Chains and tools",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "638ade0227d6165b568df9dfa2febaa642b2db7d51f6e03dd9f25c81d7596d7b",
+      "3f41d23be152eedde9fd41fe4750626f3de9fb307365961c88a1208a8d9c4824",
+      "da34a06949325277f56e74e78bb8dc908e7a8f33015fe1d500e3602e8fac04b9",
+      "c647e9b48152320d0302e5b4fb763e08aa8bd6a186cd564f8b2a71d9b972dc74",
+      "09c8ed369493d183aa5bc90db05345bab051a9dbca070549a809976de9ca8eea"
+    ]
+  },
+  {
+    "question": "What is StateGraph in LangGraph, and when should I use it?",
+    "library": "LangGraph",
+    "submodule": "StateGraph",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "a33e424bf48445b00dc581658ff24a3345fee5cf1f0d01b229554856ef39a4d7"
+    ]
+  },
+  {
+    "question": "What are common best practices for Streaming in LangGraph?",
+    "library": "LangGraph",
+    "submodule": "Streaming",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "a33e424bf48445b00dc581658ff24a3345fee5cf1f0d01b229554856ef39a4d7"
+    ]
+  },
+  {
+    "question": "Show a code example for Tools in LangGraph.",
+    "library": "LangGraph",
+    "submodule": "Tools",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "a33e424bf48445b00dc581658ff24a3345fee5cf1f0d01b229554856ef39a4d7"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Checkpointers in LangGraph?",
+    "library": "LangGraph",
+    "submodule": "Checkpointers",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "a33e424bf48445b00dc581658ff24a3345fee5cf1f0d01b229554856ef39a4d7"
+    ]
+  },
+  {
+    "question": "What are common best practices for State in LangGraph?",
+    "library": "LangGraph",
+    "submodule": "State",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "a33e424bf48445b00dc581658ff24a3345fee5cf1f0d01b229554856ef39a4d7"
+    ]
+  },
+  {
+    "question": "Show a code example for Nodes in LangGraph.",
+    "library": "LangGraph",
+    "submodule": "Nodes",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "a33e424bf48445b00dc581658ff24a3345fee5cf1f0d01b229554856ef39a4d7"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Multi-agent workflows in LangGraph?",
+    "library": "LangGraph",
+    "submodule": "Multi-agent workflows",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "a33e424bf48445b00dc581658ff24a3345fee5cf1f0d01b229554856ef39a4d7"
+    ]
+  },
+  {
+    "question": "What is Tracing in LangSmith, and when should I use it?",
+    "library": "LangSmith",
+    "submodule": "Tracing",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "6eaa47fc4a5688cd0556fa38292fe6d43734db25291ab7f6222d5a2cc763c5a0",
+      "67530ecf46912868eca4bfb895d364e90c78e3dc482a6e3a7a72af6c53597752",
+      "0ea20850bacb2304bb7c92aae2c89db012d6490b3dba9176acab025f76cfc5bb",
+      "513c614e79e6276ddc4550d44f9363c9a0a9b3b969e57707804755075799de78",
+      "3497e13b3e8ac37caa105b8b65f679c09948263a51af1d28c008753ea6740890"
+    ]
+  },
+  {
+    "question": "What are common best practices for Tracing in LangSmith?",
+    "library": "LangSmith",
+    "submodule": "Tracing",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "6eaa47fc4a5688cd0556fa38292fe6d43734db25291ab7f6222d5a2cc763c5a0",
+      "67530ecf46912868eca4bfb895d364e90c78e3dc482a6e3a7a72af6c53597752",
+      "0ea20850bacb2304bb7c92aae2c89db012d6490b3dba9176acab025f76cfc5bb",
+      "513c614e79e6276ddc4550d44f9363c9a0a9b3b969e57707804755075799de78",
+      "3497e13b3e8ac37caa105b8b65f679c09948263a51af1d28c008753ea6740890"
+    ]
+  },
+  {
+    "question": "Show a code example for Tracing in LangSmith.",
+    "library": "LangSmith",
+    "submodule": "Tracing",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "6eaa47fc4a5688cd0556fa38292fe6d43734db25291ab7f6222d5a2cc763c5a0",
+      "67530ecf46912868eca4bfb895d364e90c78e3dc482a6e3a7a72af6c53597752",
+      "0ea20850bacb2304bb7c92aae2c89db012d6490b3dba9176acab025f76cfc5bb",
+      "513c614e79e6276ddc4550d44f9363c9a0a9b3b969e57707804755075799de78",
+      "3497e13b3e8ac37caa105b8b65f679c09948263a51af1d28c008753ea6740890"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Tracing in LangSmith?",
+    "library": "LangSmith",
+    "submodule": "Tracing",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "6eaa47fc4a5688cd0556fa38292fe6d43734db25291ab7f6222d5a2cc763c5a0",
+      "67530ecf46912868eca4bfb895d364e90c78e3dc482a6e3a7a72af6c53597752",
+      "0ea20850bacb2304bb7c92aae2c89db012d6490b3dba9176acab025f76cfc5bb",
+      "513c614e79e6276ddc4550d44f9363c9a0a9b3b969e57707804755075799de78",
+      "3497e13b3e8ac37caa105b8b65f679c09948263a51af1d28c008753ea6740890"
+    ]
+  },
+  {
+    "question": "What are common best practices for Datasets in LangSmith?",
+    "library": "LangSmith",
+    "submodule": "Datasets",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "f6b5e704be5fffcb4d96f304529ede226be185e1fc107d392491fc6d80e7738e",
+      "96831f9ecd2a312480fff116395fb5fcf025de6e593ffaf537ca8dbf37a64d93",
+      "5d62af3988f8450609c556cdf4cfdaa36409845a09ae8a40963242aa2e039d27",
+      "9917ae035602ec34179f5472609c46fbe0ef19b5c5e5990d73e553a324ad86c5"
+    ]
+  },
+  {
+    "question": "Show a code example for Datasets in LangSmith.",
+    "library": "LangSmith",
+    "submodule": "Datasets",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "f6b5e704be5fffcb4d96f304529ede226be185e1fc107d392491fc6d80e7738e",
+      "96831f9ecd2a312480fff116395fb5fcf025de6e593ffaf537ca8dbf37a64d93",
+      "5d62af3988f8450609c556cdf4cfdaa36409845a09ae8a40963242aa2e039d27",
+      "9917ae035602ec34179f5472609c46fbe0ef19b5c5e5990d73e553a324ad86c5"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Datasets in LangSmith?",
+    "library": "LangSmith",
+    "submodule": "Datasets",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "f6b5e704be5fffcb4d96f304529ede226be185e1fc107d392491fc6d80e7738e",
+      "96831f9ecd2a312480fff116395fb5fcf025de6e593ffaf537ca8dbf37a64d93",
+      "5d62af3988f8450609c556cdf4cfdaa36409845a09ae8a40963242aa2e039d27",
+      "9917ae035602ec34179f5472609c46fbe0ef19b5c5e5990d73e553a324ad86c5"
+    ]
+  },
+  {
+    "question": "What is Pyplot in Matplotlib, and when should I use it?",
+    "library": "Matplotlib",
+    "submodule": "Pyplot",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "d421b9df7c0daa4f9f15a108879f035e521f3334d49bfd539a43626d006fcb8c",
+      "cc92b4a7ee6a4b0bff9d56910d57cf98b94d5df9b7c14b5da36200795f35ad26",
+      "242251506a4edca26b8554c591afb85906b89242ba5efc454c3a6deeb073ce9d",
+      "6406fb207bd7637bf01310f398dd4cd762e14b1b9f593435c9c591221af03954",
+      "ade371e6f8efdd54d92a0cba22cac221ab6f48689e278f6c6f60626af8ac69ce"
+    ]
+  },
+  {
+    "question": "What are common best practices for Colormaps in Matplotlib?",
+    "library": "Matplotlib",
+    "submodule": "Colormaps",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "b83e9a8cd6a5eed9e33bb471bd2a033a5eaa30e256dabc369bc5fb12497a419a"
+    ]
+  },
+  {
+    "question": "Show a code example for Subplots in Matplotlib.",
+    "library": "Matplotlib",
+    "submodule": "Subplots",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "e8202a229ac0e20f81bc5556818893f71e997b2402a1d65a99a9bb1e3ea69742",
+      "cc92b4a7ee6a4b0bff9d56910d57cf98b94d5df9b7c14b5da36200795f35ad26",
+      "47eddcc921fb32f2ba0abd003f04420610d7f32f63c9a522584b8cc3763cd104"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Scatter plots in Matplotlib?",
+    "library": "Matplotlib",
+    "submodule": "Scatter plots",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "c9eb90610916c9f01261f96d07547cd9e1ca059493e583a2b7be138f63511fd3",
+      "053cc58e017210a7c1eacf122555616dac3b2c5b2b238dea9337f7d5ce125841",
+      "e8202a229ac0e20f81bc5556818893f71e997b2402a1d65a99a9bb1e3ea69742",
+      "cc92b4a7ee6a4b0bff9d56910d57cf98b94d5df9b7c14b5da36200795f35ad26",
+      "47eddcc921fb32f2ba0abd003f04420610d7f32f63c9a522584b8cc3763cd104"
+    ]
+  },
+  {
+    "question": "What are common best practices for Line plots in Matplotlib?",
+    "library": "Matplotlib",
+    "submodule": "Line plots",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "053cc58e017210a7c1eacf122555616dac3b2c5b2b238dea9337f7d5ce125841",
+      "e8202a229ac0e20f81bc5556818893f71e997b2402a1d65a99a9bb1e3ea69742",
+      "cc92b4a7ee6a4b0bff9d56910d57cf98b94d5df9b7c14b5da36200795f35ad26",
+      "47eddcc921fb32f2ba0abd003f04420610d7f32f63c9a522584b8cc3763cd104",
+      "6406fb207bd7637bf01310f398dd4cd762e14b1b9f593435c9c591221af03954"
+    ]
+  },
+  {
+    "question": "Show a code example for Axes in Matplotlib.",
+    "library": "Matplotlib",
+    "submodule": "Axes",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "053cc58e017210a7c1eacf122555616dac3b2c5b2b238dea9337f7d5ce125841",
+      "e8202a229ac0e20f81bc5556818893f71e997b2402a1d65a99a9bb1e3ea69742",
+      "c0769ff3ff944223902e841c447d3b59f16ccd7b5286302d63472734e2d1ab85",
+      "8441d03c20d947b2324a932a065caf2911bea2647f1e191ef4baab4f37546992",
+      "cc92b4a7ee6a4b0bff9d56910d57cf98b94d5df9b7c14b5da36200795f35ad26"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Saving figures in Matplotlib?",
+    "library": "Matplotlib",
+    "submodule": "Saving figures",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "053cc58e017210a7c1eacf122555616dac3b2c5b2b238dea9337f7d5ce125841",
+      "d421b9df7c0daa4f9f15a108879f035e521f3334d49bfd539a43626d006fcb8c"
+    ]
+  },
+  {
+    "question": "What is ndarray in NumPy, and when should I use it?",
+    "library": "NumPy",
+    "submodule": "ndarray",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "76723f05f8075676a9e96df60f1d81f6dcfc2318fa6c95b8da06da4966b7b7bc",
+      "81df305cd958b4a58c8dbb98c37e4e4b1ea6dedcb3b173513db77b1761aa1cfd",
+      "c965ba4739f618091e7c66824a862dc9fb2670807dbad5afd37acd291eec93d4",
+      "ceea4601c1fe0dc3a7029658068c4e85d41ae04814f0f2282bae699e270ea813",
+      "874d024fe879d1b6a6ec780870254c61bc8711ffac2b297b3a06c90fda5dab08"
+    ]
+  },
+  {
+    "question": "What are common best practices for File I/O in NumPy?",
+    "library": "NumPy",
+    "submodule": "File I/O",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "df3339a860698167b3cec517f50e468cbe560006e33f4c2e3d6ad68e47f60ace",
+      "6c789595179b24963fca6842834b85ccbc7e36535ee603a5de1ffb627c49d7ad",
+      "fc334d0bb5c12a1e557e9f4f36fae19fdefaaa277b480d104f24bbfbd8956817",
+      "6e6338b6fca25aaabbb58cdc97961a2a7b87b9d90e63ad70fc44e41a36748dcd",
+      "e3f2c8b8deb196e1aa77e28469aa72a879d6501bb2c3ca260a512262a3db0d12"
+    ]
+  },
+  {
+    "question": "Show a code example for Statistics in NumPy.",
+    "library": "NumPy",
+    "submodule": "Statistics",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "0664c60c122a81a938eb7b0992534c318f18d4053b9d72887be7284aa9769035"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Universal functions in NumPy?",
+    "library": "NumPy",
+    "submodule": "Universal functions",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "76723f05f8075676a9e96df60f1d81f6dcfc2318fa6c95b8da06da4966b7b7bc",
+      "81df305cd958b4a58c8dbb98c37e4e4b1ea6dedcb3b173513db77b1761aa1cfd",
+      "ce7fe136878ab16ad2a44f4786938cee78abb5168b62d7f246db918b34e5a91c",
+      "07bd9c9bbd768ebc8a4d6a1fac69bee3b542f0a92d25d758d6eec18899dd3f33",
+      "0664c60c122a81a938eb7b0992534c318f18d4053b9d72887be7284aa9769035"
+    ]
+  },
+  {
+    "question": "What are common best practices for Universal functions in NumPy?",
+    "library": "NumPy",
+    "submodule": "Universal functions",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "76723f05f8075676a9e96df60f1d81f6dcfc2318fa6c95b8da06da4966b7b7bc",
+      "81df305cd958b4a58c8dbb98c37e4e4b1ea6dedcb3b173513db77b1761aa1cfd",
+      "ce7fe136878ab16ad2a44f4786938cee78abb5168b62d7f246db918b34e5a91c",
+      "07bd9c9bbd768ebc8a4d6a1fac69bee3b542f0a92d25d758d6eec18899dd3f33",
+      "0664c60c122a81a938eb7b0992534c318f18d4053b9d72887be7284aa9769035"
+    ]
+  },
+  {
+    "question": "Show a code example for Random in NumPy.",
+    "library": "NumPy",
+    "submodule": "Random",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "c61945cb99476cd32975d58bdc86ac48f4a2dd1053247eb8cf9a59609bc05b5c",
+      "0664c60c122a81a938eb7b0992534c318f18d4053b9d72887be7284aa9769035",
+      "f4190d360559935aa3ad4e0411f10e96430b563716bd4a24c23820d3ad633cfd",
+      "5e9bda44d9aff4683bd497c45e0655b85f50ccad32f6a58b573ef51d39393b50",
+      "5fdafdf2ddf9d27ad1ccdc1d521f58e1dce7a459ed8be603c1009a4083abd7af"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Linear algebra in NumPy?",
+    "library": "NumPy",
+    "submodule": "Linear algebra",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "07bd9c9bbd768ebc8a4d6a1fac69bee3b542f0a92d25d758d6eec18899dd3f33",
+      "d1a17e420ac8014352cb05c6e4aba71c93159473db84873b00e4d17f3a51b94d"
+    ]
+  },
+  {
+    "question": "What is DataFrame in Pandas, and when should I use it?",
+    "library": "Pandas",
+    "submodule": "DataFrame",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "7132b49a5d098cf3f6729e4ee3a3b97f6110d4b86a1d054ff46f2e4513bb4790",
+      "e206baeb6e71b0f36835a78f4ce982242dd7d7fe5fd4cb9ef00d398101855044",
+      "fe07a318a7ee35d548aa764dacee33bf540c9bcee2a6c3eaf812436db9dcc71f",
+      "47c6ca05909c5be88f264c2dda24ea5becaf5b882e8f92d0846da87eeaddd35d",
+      "56614d06f17f7c372b2f08228c62d2a2148bd3bc81483bbcb3cbd89f937e72d9"
+    ]
+  },
+  {
+    "question": "What are common best practices for Reshaping in Pandas?",
+    "library": "Pandas",
+    "submodule": "Reshaping",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "45fd758498f3429267992058612595d8bec3837b40d93edd4e5abf6333f1418b",
+      "4a19b6b491265cc89a2d2c50d12d9ea45fce16f7d5ed632982c64ebe233b6a4e",
+      "29417131fdda7ee0742e1da6cb14dda820a7c2baf7b728e2aec994f030e0d7bb",
+      "a8fcd22d2147a7b3b315c753f40f0ad036d80d8c4a82dc7ae6fbb784df4560b5",
+      "b61f2581a1c05fb21587370fb95cc597b8915a0db9432110dde1e9073179bdbc"
+    ]
+  },
+  {
+    "question": "Show a code example for Input/output APIs in Pandas.",
+    "library": "Pandas",
+    "submodule": "Input/output APIs",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "22a33dc7dbfa18c470fbf738b0ef6625cb275706a0f37bac17028a50ef997919",
+      "9c37c1fb33aa84eba789afe8354ae6e410338716587567cb7079a24643bae098",
+      "8049002bef0dbf04ec80aef8c1d7f8f099796dc753345c75bcefc5b2305d5f35",
+      "ddda84ff62ef7e1d702bc20347480233f35677966506797fb639c8715f4f0a3e",
+      "daecb9f8e57737e869089a8f9826e99a9f913b7a90863a97b5ff7e340368e728"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Window functions in Pandas?",
+    "library": "Pandas",
+    "submodule": "Window functions",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "28a853b3167c8407152cab460c67e4f618a9cebdf34ae517741e5fff3586988e",
+      "86e325ac65bb1aae7a48e38c33fb87a80ea74f90df48e9ec5a1853480cedb6f9",
+      "6fb26f3071c4b74540f468f6dc45c4b9f9b8bf984ec35488df159e4cd011acf8",
+      "61d048a84d63feb50aca3162ddeffadfb25b0a8a0c8b90bd3321d595665173a5",
+      "1c4ce60f62288cf10e1fe4efdc8aeeb128545d9e910017e6f85f34bb0d7eb402"
+    ]
+  },
+  {
+    "question": "What are common best practices for Missing data handling in Pandas?",
+    "library": "Pandas",
+    "submodule": "Missing data handling",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "77c67bc4c3c53d5c6009858e0c96bc5c87f4ec085fcfeb762ca159ae0e389cf2",
+      "1c4ce60f62288cf10e1fe4efdc8aeeb128545d9e910017e6f85f34bb0d7eb402",
+      "5a315bbaa36941d2248ca9d44944164c9961b9e455b14866614954622c3147d4",
+      "f394d86463831776dda93ec92e0dad6868710911802359c5d28cd093cd13d09f",
+      "73398d89ff09d27e0c40c2603962e1fe6ae611ee66ccdc6a5eec6fef65dee683"
+    ]
+  },
+  {
+    "question": "Show a code example for Series in Pandas.",
+    "library": "Pandas",
+    "submodule": "Series",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "9e8c87db32d9c59ecd5a020ddbd32d597edb3184a3388ffc98300b09f230c535",
+      "fbe7e179340ac2fd29fa9d676e7e0bd2a36c1c95199741783bee505c3032bb88",
+      "77c67bc4c3c53d5c6009858e0c96bc5c87f4ec085fcfeb762ca159ae0e389cf2",
+      "a5073834864ec1d15a2232d1a13adc343c6089fb35730e54c4c55e7b7239b9af",
+      "87ca2c08c817e7ea88956c3268db458f639684fc076dd160ad35db466f7059dc"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Time series in Pandas?",
+    "library": "Pandas",
+    "submodule": "Time series",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "004ac3a80e98c8f5a051f739250260a820cb9a30696735b53f6f449827c65f55",
+      "0cfaf5e18da5bf887edcb7aa2ea3cf5708122c7b7cc05c0581bf58dd2fe4e58a",
+      "a8fcd22d2147a7b3b315c753f40f0ad036d80d8c4a82dc7ae6fbb784df4560b5",
+      "f83affb23147a9ed94f48b2299a3e75f6d20a549bf3a276f09ee41dfbcdc650b",
+      "77c67bc4c3c53d5c6009858e0c96bc5c87f4ec085fcfeb762ca159ae0e389cf2"
+    ]
+  },
+  {
+    "question": "What is torch in PyTorch, and when should I use it?",
+    "library": "PyTorch",
+    "submodule": "torch",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "4a099f604268be3c59cf311e2824d03c05d910cb618a8399ab0ba987d48eac7a",
+      "e344944214ffbe916f70db5ecffd2539b8a17c39318a11afc6047200f6b85f92",
+      "17f5e4874a3653754afafe1dc50fd8cd2379ed2527662e8f4222ebb147a39f41",
+      "9a92419a76eab50bdfe426619f7a3c7a505aeb08c462868b9f61c3e7c95ee2ab",
+      "a65d679dffabc083337eef8ed98574dc9ac38a5af39ec89309f9d081330cb726"
+    ]
+  },
+  {
+    "question": "What are common best practices for Distributed training in PyTorch?",
+    "library": "PyTorch",
+    "submodule": "Distributed training",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "c29777857ca3bd05e9ac0618574704e276378af3a20c10b531601dc32515c5ca",
+      "4a099f604268be3c59cf311e2824d03c05d910cb618a8399ab0ba987d48eac7a",
+      "e344944214ffbe916f70db5ecffd2539b8a17c39318a11afc6047200f6b85f92"
+    ]
+  },
+  {
+    "question": "Show a code example for torch.cuda in PyTorch.",
+    "library": "PyTorch",
+    "submodule": "torch.cuda",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "4a099f604268be3c59cf311e2824d03c05d910cb618a8399ab0ba987d48eac7a",
+      "e344944214ffbe916f70db5ecffd2539b8a17c39318a11afc6047200f6b85f92",
+      "17f5e4874a3653754afafe1dc50fd8cd2379ed2527662e8f4222ebb147a39f41",
+      "9a92419a76eab50bdfe426619f7a3c7a505aeb08c462868b9f61c3e7c95ee2ab",
+      "a65d679dffabc083337eef8ed98574dc9ac38a5af39ec89309f9d081330cb726"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in torch.utils.data in PyTorch?",
+    "library": "PyTorch",
+    "submodule": "torch.utils.data",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "4a099f604268be3c59cf311e2824d03c05d910cb618a8399ab0ba987d48eac7a",
+      "e344944214ffbe916f70db5ecffd2539b8a17c39318a11afc6047200f6b85f92",
+      "9a92419a76eab50bdfe426619f7a3c7a505aeb08c462868b9f61c3e7c95ee2ab",
+      "17f5e4874a3653754afafe1dc50fd8cd2379ed2527662e8f4222ebb147a39f41",
+      "a65d679dffabc083337eef8ed98574dc9ac38a5af39ec89309f9d081330cb726"
+    ]
+  },
+  {
+    "question": "What are common best practices for torch.autograd in PyTorch?",
+    "library": "PyTorch",
+    "submodule": "torch.autograd",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "4a099f604268be3c59cf311e2824d03c05d910cb618a8399ab0ba987d48eac7a",
+      "9a92419a76eab50bdfe426619f7a3c7a505aeb08c462868b9f61c3e7c95ee2ab",
+      "e344944214ffbe916f70db5ecffd2539b8a17c39318a11afc6047200f6b85f92",
+      "17f5e4874a3653754afafe1dc50fd8cd2379ed2527662e8f4222ebb147a39f41",
+      "a65d679dffabc083337eef8ed98574dc9ac38a5af39ec89309f9d081330cb726"
+    ]
+  },
+  {
+    "question": "Show a code example for torch.nn in PyTorch.",
+    "library": "PyTorch",
+    "submodule": "torch.nn",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "4a099f604268be3c59cf311e2824d03c05d910cb618a8399ab0ba987d48eac7a",
+      "e344944214ffbe916f70db5ecffd2539b8a17c39318a11afc6047200f6b85f92",
+      "17f5e4874a3653754afafe1dc50fd8cd2379ed2527662e8f4222ebb147a39f41",
+      "9a92419a76eab50bdfe426619f7a3c7a505aeb08c462868b9f61c3e7c95ee2ab",
+      "a65d679dffabc083337eef8ed98574dc9ac38a5af39ec89309f9d081330cb726"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Serialization in PyTorch?",
+    "library": "PyTorch",
+    "submodule": "Serialization",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "c29777857ca3bd05e9ac0618574704e276378af3a20c10b531601dc32515c5ca",
+      "4a099f604268be3c59cf311e2824d03c05d910cb618a8399ab0ba987d48eac7a",
+      "e344944214ffbe916f70db5ecffd2539b8a17c39318a11afc6047200f6b85f92"
+    ]
+  },
+  {
+    "question": "What is BaseModel in Pydantic, and when should I use it?",
+    "library": "Pydantic",
+    "submodule": "BaseModel",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "ca51a77c1667d3c5f71759b902404a307bf2d97af9e7d9db6f8b148e223bc197",
+      "168bcc5d404da50c78781caa9c0fd3c87ea882d7f30f96900c6e3a92be8bddf7",
+      "ec4c790d91be5a35cc4812ad422840be2fae893d7bc1ae32fd8074629cc86bdb",
+      "ab6465b51070c43501909915fbaf267e65a3e7a134f9aaee599b9fb9543a1591",
+      "0e72a2badbcda1d18710592ce36950b03daa674527414c89dfef7486d6f76037"
+    ]
+  },
+  {
+    "question": "What are common best practices for JSON schema in Pydantic?",
+    "library": "Pydantic",
+    "submodule": "JSON schema",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "04fd001dce621b22ce3083b04a0bc1223592699355534d272aae69d993639803",
+      "ff2f3eabe7b48bf9ad7beaecfe1eefb023cef183065c64f28d63c624842c2b41",
+      "35e91aa54c89d5e476123bb12a6edba7250bf492c033ed1deb422f65534036dd",
+      "a9a6afefca987d62380e611f5fc7c584ab69a43f31509e09d288157451bc7ad0",
+      "ec4c790d91be5a35cc4812ad422840be2fae893d7bc1ae32fd8074629cc86bdb"
+    ]
+  },
+  {
+    "question": "Show a code example for Settings in Pydantic.",
+    "library": "Pydantic",
+    "submodule": "Settings",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "ec4c790d91be5a35cc4812ad422840be2fae893d7bc1ae32fd8074629cc86bdb",
+      "696db02116204fc2fd4fc0db00de4458acf9e4b54e177311f31790dd1ec0f7b1",
+      "ab6465b51070c43501909915fbaf267e65a3e7a134f9aaee599b9fb9543a1591"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Serialization in Pydantic?",
+    "library": "Pydantic",
+    "submodule": "Serialization",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "1990443df12bdd4c424a704cf6039e8504314541928e50c9164ff9006bb0c4b3",
+      "dfd61e9fadd6a3aa1f8a2f363aad4404b149f498e61b5adc4012741431284230",
+      "851243f0e3294e197ccc25c7d8dfecd19e74e5378e21b4d0fd55683d364e0117",
+      "7ca97045bcb418f2cc4fc875fdf14065581f86eeef9ea5031453618b0b68f2ff",
+      "1c9df9d0e07049539a414c8eb2446de03e8f8b29fea2516ce3419cb1497c3734"
+    ]
+  },
+  {
+    "question": "What are common best practices for Computed fields in Pydantic?",
+    "library": "Pydantic",
+    "submodule": "Computed fields",
+    "expected_section": "Best practices",
+    "relevant_chunk_ids": [
+      "717f877b03da107f6be0f111579c245b3b3a42300d5e5b660377a6aac7836e8e",
+      "081bbc0beed44cd87f7e9a921745f61a2fcb8257bde437d602b874947e13e5c3",
+      "20e21d21524814ee8825a40bccbb0d8b8ea72b0bdf9d6af42aecae2e88eebad2",
+      "b38e6e692a00909427650500be63da5e9672644f21d61449b1420c59bf7c8d5f",
+      "c60868a646a3aca6aa7807411f93a6e47741b526fec6ea792fe4d6708e052552"
+    ]
+  },
+  {
+    "question": "Show a code example for Fields in Pydantic.",
+    "library": "Pydantic",
+    "submodule": "Fields",
+    "expected_section": "Code example",
+    "relevant_chunk_ids": [
+      "dbbb79f79fd564c756f2f327d918d76946cedc569ec82552c15df36b9102c934",
+      "717f877b03da107f6be0f111579c245b3b3a42300d5e5b660377a6aac7836e8e",
+      "a04554d518c6078b52c73ecda0c39b3e5c4782c621698be6df433eaf6bf4619b",
+      "b05ea19ae870cb19470fbe2d9747fbea8fbbdf38108ac2e4d5bf3d45bb363545",
+      "2bec872dbd62b53f1262f2eff825fee8f95082b5997d59e61f8b6ced9bb8d5f7"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Strict mode in Pydantic?",
+    "library": "Pydantic",
+    "submodule": "Strict mode",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "37f11a5a714d864952d89f84c92bb1bd0fadfa826449102954e1dfbb9b3f8f2f",
+      "f9d4f13207270d572420dbe7930a05ed4397859ee88507b95198c6bc4aaa6dd9",
+      "566e38c8a8806ec900b92cd6a54fd3620ecec1fc262d519a9b7f1e3d12d04647",
+      "5d802bbcb076239389c8f3e46d85e03af468c1a2bd75d646632742e763de28e7",
+      "c60868a646a3aca6aa7807411f93a6e47741b526fec6ea792fe4d6708e052552"
+    ]
+  },
+  {
+    "question": "What is Core language in Python, and when should I use it?",
+    "library": "Python",
+    "submodule": "Core language",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "5646064b6fd768f8e52dfca5106ddc50e143db81153b8ec96596f835e9334ee3",
+      "95b4d87af88c9a4aaad5c4269141635cd26e707363fcfccb07600cd06ba22e43",
+      "90b03a808a6a03f32f35a0f3079db2577020ee83860b0c63be1c5ccc2ca76bc2",
+      "b08f338691bfc9d6113df07f454c00e3ca927bc51de36cce83b35f6dc05375a7",
+      "531872f7906fded3adb54c7c0e7ec941364115ca26b1e430e3e74d636209026e"
+    ]
+  },
+  {
+    "question": "What is Core language in Python, and when should I use it?",
+    "library": "Python",
+    "submodule": "Core language",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "5646064b6fd768f8e52dfca5106ddc50e143db81153b8ec96596f835e9334ee3",
+      "95b4d87af88c9a4aaad5c4269141635cd26e707363fcfccb07600cd06ba22e43",
+      "90b03a808a6a03f32f35a0f3079db2577020ee83860b0c63be1c5ccc2ca76bc2",
+      "b08f338691bfc9d6113df07f454c00e3ca927bc51de36cce83b35f6dc05375a7",
+      "531872f7906fded3adb54c7c0e7ec941364115ca26b1e430e3e74d636209026e"
+    ]
+  },
+  {
+    "question": "What is Core language in Python, and when should I use it?",
+    "library": "Python",
+    "submodule": "Core language",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "5646064b6fd768f8e52dfca5106ddc50e143db81153b8ec96596f835e9334ee3",
+      "95b4d87af88c9a4aaad5c4269141635cd26e707363fcfccb07600cd06ba22e43",
+      "90b03a808a6a03f32f35a0f3079db2577020ee83860b0c63be1c5ccc2ca76bc2",
+      "b08f338691bfc9d6113df07f454c00e3ca927bc51de36cce83b35f6dc05375a7",
+      "531872f7906fded3adb54c7c0e7ec941364115ca26b1e430e3e74d636209026e"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Testing in Python?",
+    "library": "Python",
+    "submodule": "Testing",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "3a4cb4db864b218e891896f2d1ece026064f5b4617e0c86934170d67578834af",
+      "a78d6ce5c2b9f2afa5b519cfd40aa3784c9a9eee64277032fd8a3d8199f0c487",
+      "531872f7906fded3adb54c7c0e7ec941364115ca26b1e430e3e74d636209026e",
+      "70ee339714f864eb5b5a9e944a2efc05d4d795abeee79021df316dc379bf4326"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Testing in Python?",
+    "library": "Python",
+    "submodule": "Testing",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "3a4cb4db864b218e891896f2d1ece026064f5b4617e0c86934170d67578834af",
+      "a78d6ce5c2b9f2afa5b519cfd40aa3784c9a9eee64277032fd8a3d8199f0c487",
+      "531872f7906fded3adb54c7c0e7ec941364115ca26b1e430e3e74d636209026e",
+      "70ee339714f864eb5b5a9e944a2efc05d4d795abeee79021df316dc379bf4326"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Testing in Python?",
+    "library": "Python",
+    "submodule": "Testing",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "3a4cb4db864b218e891896f2d1ece026064f5b4617e0c86934170d67578834af",
+      "a78d6ce5c2b9f2afa5b519cfd40aa3784c9a9eee64277032fd8a3d8199f0c487",
+      "531872f7906fded3adb54c7c0e7ec941364115ca26b1e430e3e74d636209026e",
+      "70ee339714f864eb5b5a9e944a2efc05d4d795abeee79021df316dc379bf4326"
+    ]
+  },
+  {
+    "question": "What is requests.get in Requests, and when should I use it?",
+    "library": "Requests",
+    "submodule": "requests.get",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "99387ff2f28889f2c592675291ac4bdce09cf8d8bbb8d58c908b73b31e694827",
+      "671d8d92f45233b3f57409c8b96318138c4bff6986b0534457ce5456df00cf44",
+      "e7dd9d498e0e62cadc25a87f29e41be35fca6f785fe7ed9e7bd3ac9ae0aaeed1",
+      "c6ebbb0ac335200919739f669acd6524039e1128b594276c0c2bbc6217d3aa4e",
+      "0a15fd839f38295db69d9f6be439e13523b5ed96ea7bbd5344a37c725be231ef"
+    ]
+  },
+  {
+    "question": "What is requests.get in Requests, and when should I use it?",
+    "library": "Requests",
+    "submodule": "requests.get",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "99387ff2f28889f2c592675291ac4bdce09cf8d8bbb8d58c908b73b31e694827",
+      "671d8d92f45233b3f57409c8b96318138c4bff6986b0534457ce5456df00cf44",
+      "e7dd9d498e0e62cadc25a87f29e41be35fca6f785fe7ed9e7bd3ac9ae0aaeed1",
+      "c6ebbb0ac335200919739f669acd6524039e1128b594276c0c2bbc6217d3aa4e",
+      "0a15fd839f38295db69d9f6be439e13523b5ed96ea7bbd5344a37c725be231ef"
+    ]
+  },
+  {
+    "question": "What is requests.get in Requests, and when should I use it?",
+    "library": "Requests",
+    "submodule": "requests.get",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "99387ff2f28889f2c592675291ac4bdce09cf8d8bbb8d58c908b73b31e694827",
+      "671d8d92f45233b3f57409c8b96318138c4bff6986b0534457ce5456df00cf44",
+      "e7dd9d498e0e62cadc25a87f29e41be35fca6f785fe7ed9e7bd3ac9ae0aaeed1",
+      "c6ebbb0ac335200919739f669acd6524039e1128b594276c0c2bbc6217d3aa4e",
+      "0a15fd839f38295db69d9f6be439e13523b5ed96ea7bbd5344a37c725be231ef"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Error handling in Requests?",
+    "library": "Requests",
+    "submodule": "Error handling",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "6b454cc209eee446cbc082cc6aabc18c384d2265c9474234508df1117fef9a25",
+      "2adb14d74700b3f030b385f54decdd0751fcd844b042868c5228d51f4214b128",
+      "7cc8cb601117e2e8db65896d194c71b9287a697f0c2bc473a1c8cb3e96ebe90a",
+      "abf64d476acd04496db131c2f2c8cc3b886714fdb515c7f736ee8e325d74e5c6",
+      "91bf6113076778ae4b13c7377cd39fed8003069baeebed21d9ce7f0c6ba6fd35"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Error handling in Requests?",
+    "library": "Requests",
+    "submodule": "Error handling",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "6b454cc209eee446cbc082cc6aabc18c384d2265c9474234508df1117fef9a25",
+      "2adb14d74700b3f030b385f54decdd0751fcd844b042868c5228d51f4214b128",
+      "7cc8cb601117e2e8db65896d194c71b9287a697f0c2bc473a1c8cb3e96ebe90a",
+      "abf64d476acd04496db131c2f2c8cc3b886714fdb515c7f736ee8e325d74e5c6",
+      "91bf6113076778ae4b13c7377cd39fed8003069baeebed21d9ce7f0c6ba6fd35"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Error handling in Requests?",
+    "library": "Requests",
+    "submodule": "Error handling",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "6b454cc209eee446cbc082cc6aabc18c384d2265c9474234508df1117fef9a25",
+      "2adb14d74700b3f030b385f54decdd0751fcd844b042868c5228d51f4214b128",
+      "7cc8cb601117e2e8db65896d194c71b9287a697f0c2bc473a1c8cb3e96ebe90a",
+      "abf64d476acd04496db131c2f2c8cc3b886714fdb515c7f736ee8e325d74e5c6",
+      "91bf6113076778ae4b13c7377cd39fed8003069baeebed21d9ce7f0c6ba6fd35"
+    ]
+  },
+  {
+    "question": "What is Engine in SQLAlchemy, and when should I use it?",
+    "library": "SQLAlchemy",
+    "submodule": "Engine",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "67b8bead84aad9714d8bdda45aaace3465fbe8134992ec7b7faaa8bb9228433f",
+      "cbb54c2bbfd32ca6019447b7845cc381966bf2bef2558b937b880f6089d6865f",
+      "28aabdfb8180e89963810096a5cad80a31b6e9a8baf54b0e1d7f5d3191385da8",
+      "516308a2023e55e1d98c7f1d4ad9f9107846c5ce69e8d9c9410aa05b2a06b189",
+      "c703149b8943f7ff9563ab36b2e7378cc5eff541aae363fbe6c51ffad57188e5"
+    ]
+  },
+  {
+    "question": "What is Engine in SQLAlchemy, and when should I use it?",
+    "library": "SQLAlchemy",
+    "submodule": "Engine",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "67b8bead84aad9714d8bdda45aaace3465fbe8134992ec7b7faaa8bb9228433f",
+      "cbb54c2bbfd32ca6019447b7845cc381966bf2bef2558b937b880f6089d6865f",
+      "28aabdfb8180e89963810096a5cad80a31b6e9a8baf54b0e1d7f5d3191385da8",
+      "516308a2023e55e1d98c7f1d4ad9f9107846c5ce69e8d9c9410aa05b2a06b189",
+      "c703149b8943f7ff9563ab36b2e7378cc5eff541aae363fbe6c51ffad57188e5"
+    ]
+  },
+  {
+    "question": "What is Engine in SQLAlchemy, and when should I use it?",
+    "library": "SQLAlchemy",
+    "submodule": "Engine",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "67b8bead84aad9714d8bdda45aaace3465fbe8134992ec7b7faaa8bb9228433f",
+      "cbb54c2bbfd32ca6019447b7845cc381966bf2bef2558b937b880f6089d6865f",
+      "28aabdfb8180e89963810096a5cad80a31b6e9a8baf54b0e1d7f5d3191385da8",
+      "516308a2023e55e1d98c7f1d4ad9f9107846c5ce69e8d9c9410aa05b2a06b189",
+      "c703149b8943f7ff9563ab36b2e7378cc5eff541aae363fbe6c51ffad57188e5"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Migrations in SQLAlchemy?",
+    "library": "SQLAlchemy",
+    "submodule": "Migrations",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "67f67907bf9668198301312388621e07314820af3da232c3fb6f688d72dff73e",
+      "adfa85a1b2a088fdaf79a0b15f091ab8451a0a1c2259f5942e01ac24b25eb17b",
+      "1f638c159c868cab12472c6c9aa85f0ccd99565edb5b6a2cf6a312da01954415"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Migrations in SQLAlchemy?",
+    "library": "SQLAlchemy",
+    "submodule": "Migrations",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "67f67907bf9668198301312388621e07314820af3da232c3fb6f688d72dff73e",
+      "adfa85a1b2a088fdaf79a0b15f091ab8451a0a1c2259f5942e01ac24b25eb17b",
+      "1f638c159c868cab12472c6c9aa85f0ccd99565edb5b6a2cf6a312da01954415"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Migrations in SQLAlchemy?",
+    "library": "SQLAlchemy",
+    "submodule": "Migrations",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "67f67907bf9668198301312388621e07314820af3da232c3fb6f688d72dff73e",
+      "adfa85a1b2a088fdaf79a0b15f091ab8451a0a1c2259f5942e01ac24b25eb17b",
+      "1f638c159c868cab12472c6c9aa85f0ccd99565edb5b6a2cf6a312da01954415"
+    ]
+  },
+  {
+    "question": "What is Integration in SciPy, and when should I use it?",
+    "library": "SciPy",
+    "submodule": "Integration",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "147e5fe56d87c043f97479ba862211ae1cb2ad5615a6aa1fff47eba35a1b1ed4"
+    ]
+  },
+  {
+    "question": "What is Linear algebra in SciPy, and when should I use it?",
+    "library": "SciPy",
+    "submodule": "Linear algebra",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "147e5fe56d87c043f97479ba862211ae1cb2ad5615a6aa1fff47eba35a1b1ed4"
+    ]
+  },
+  {
+    "question": "What is Signal processing in SciPy, and when should I use it?",
+    "library": "SciPy",
+    "submodule": "Signal processing",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "147e5fe56d87c043f97479ba862211ae1cb2ad5615a6aa1fff47eba35a1b1ed4",
+      "00ede1c0defc1edbfd92765f4bf731e97fa12ebd06a274f63e96fca64bf90ba4"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Sparse matrices in SciPy?",
+    "library": "SciPy",
+    "submodule": "Sparse matrices",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "147e5fe56d87c043f97479ba862211ae1cb2ad5615a6aa1fff47eba35a1b1ed4",
+      "d3760e541b6ec31f445fd1bdfbb4b6c6f6202f63fa7a35c948266e55445dfda5",
+      "a4ae28c4b6919f2acd81d29006a2c32f816af56fbf294e267c7e9cf0e1f3189a",
+      "3a785cf33724f3f290451eb64b629f7e588427f739f6a551d18206423afbd18e",
+      "00ede1c0defc1edbfd92765f4bf731e97fa12ebd06a274f63e96fca64bf90ba4"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Interpolation in SciPy?",
+    "library": "SciPy",
+    "submodule": "Interpolation",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "147e5fe56d87c043f97479ba862211ae1cb2ad5615a6aa1fff47eba35a1b1ed4"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Optimization in SciPy?",
+    "library": "SciPy",
+    "submodule": "Optimization",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "147e5fe56d87c043f97479ba862211ae1cb2ad5615a6aa1fff47eba35a1b1ed4"
+    ]
+  },
+  {
+    "question": "What is sklearn.preprocessing in Scikit-learn, and when should I use it?",
+    "library": "Scikit-learn",
+    "submodule": "sklearn.preprocessing",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "3af45e31da7e1196fe70a6d7fe607320e6b9331b3b47718b0cca0c41083bc995",
+      "ed5f4034a9e756211582eed941970da84b53dfd2200230285b832a4b3182e34a",
+      "1efd46b6f1ed99b93d381648e21656ed11a125f5c21803224a405309cfe42a13",
+      "6b659eff63203b7a412e775dbe70b6581cf0576291adf923a29fb7c49b2b8fe6",
+      "795ad07835cafb784fc725dcc76ec83808813ed01eb93b4d7e97246587c55bf4"
+    ]
+  },
+  {
+    "question": "What is sklearn.preprocessing in Scikit-learn, and when should I use it?",
+    "library": "Scikit-learn",
+    "submodule": "sklearn.preprocessing",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "3af45e31da7e1196fe70a6d7fe607320e6b9331b3b47718b0cca0c41083bc995",
+      "ed5f4034a9e756211582eed941970da84b53dfd2200230285b832a4b3182e34a",
+      "1efd46b6f1ed99b93d381648e21656ed11a125f5c21803224a405309cfe42a13",
+      "6b659eff63203b7a412e775dbe70b6581cf0576291adf923a29fb7c49b2b8fe6",
+      "795ad07835cafb784fc725dcc76ec83808813ed01eb93b4d7e97246587c55bf4"
+    ]
+  },
+  {
+    "question": "What is sklearn.preprocessing in Scikit-learn, and when should I use it?",
+    "library": "Scikit-learn",
+    "submodule": "sklearn.preprocessing",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "3af45e31da7e1196fe70a6d7fe607320e6b9331b3b47718b0cca0c41083bc995",
+      "ed5f4034a9e756211582eed941970da84b53dfd2200230285b832a4b3182e34a",
+      "1efd46b6f1ed99b93d381648e21656ed11a125f5c21803224a405309cfe42a13",
+      "6b659eff63203b7a412e775dbe70b6581cf0576291adf923a29fb7c49b2b8fe6",
+      "795ad07835cafb784fc725dcc76ec83808813ed01eb93b4d7e97246587c55bf4"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in sklearn.feature_selection in Scikit-learn?",
+    "library": "Scikit-learn",
+    "submodule": "sklearn.feature_selection",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "3a11b6943adc69f2f7820cec02001bb4094c7df133f69ea18893e35a1cc92a55",
+      "b84c15f9eb71d60a60733a4d68bd8375cd1ecba3c8bfad6c5656984f511ac01a",
+      "a823806b72bce25946cf23429f4d6a6e1efb244244734d59b6688dde60ce70c5",
+      "30cf08df7107f273a78487d55cea0235e2671264a418a181c7d2935bed763000",
+      "c0745f3e6a7644c7f91a469b025bd8124cac61c6ee1941de4794681f2029979c"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in sklearn.feature_selection in Scikit-learn?",
+    "library": "Scikit-learn",
+    "submodule": "sklearn.feature_selection",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "3a11b6943adc69f2f7820cec02001bb4094c7df133f69ea18893e35a1cc92a55",
+      "b84c15f9eb71d60a60733a4d68bd8375cd1ecba3c8bfad6c5656984f511ac01a",
+      "a823806b72bce25946cf23429f4d6a6e1efb244244734d59b6688dde60ce70c5",
+      "30cf08df7107f273a78487d55cea0235e2671264a418a181c7d2935bed763000",
+      "c0745f3e6a7644c7f91a469b025bd8124cac61c6ee1941de4794681f2029979c"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in sklearn.feature_selection in Scikit-learn?",
+    "library": "Scikit-learn",
+    "submodule": "sklearn.feature_selection",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "3a11b6943adc69f2f7820cec02001bb4094c7df133f69ea18893e35a1cc92a55",
+      "b84c15f9eb71d60a60733a4d68bd8375cd1ecba3c8bfad6c5656984f511ac01a",
+      "a823806b72bce25946cf23429f4d6a6e1efb244244734d59b6688dde60ce70c5",
+      "30cf08df7107f273a78487d55cea0235e2671264a418a181c7d2935bed763000",
+      "c0745f3e6a7644c7f91a469b025bd8124cac61c6ee1941de4794681f2029979c"
+    ]
+  },
+  {
+    "question": "What is Relational plots in Seaborn, and when should I use it?",
+    "library": "Seaborn",
+    "submodule": "Relational plots",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "ada532694e5de164cb5f075bed25c2718b70daaa3add7bdc8a9b30d96fcc56e9",
+      "0ac36d579819a09c631ee186eaf8f118867f1718ccca6a4a06cfea93f36e952c",
+      "9577a4f4132b44fba10f70947e6fd824355c9f16de0c0b92ec16b4fcc58fac0f",
+      "2e1218de1104f8a16606592582a3b17c2a1eb3aa0076d5e64f646330dbf00ab2",
+      "f88cce553cf5912668816b21d0ef88c308e4e85fd9490c6d3a3748944da2cb7d"
+    ]
+  },
+  {
+    "question": "What is Categorical plots in Seaborn, and when should I use it?",
+    "library": "Seaborn",
+    "submodule": "Categorical plots",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "b41bbeea504632e367c443109447a9b8e3d7365789c8303da3e6debb8c051e80",
+      "d30f97ed05795a5fd278042fa651c0439221d248f60630b167b5099290f97a7d",
+      "1710bbe88011b7ce96c052151a3a8058a23777e61135a42a8297e7c87987285b",
+      "9577a4f4132b44fba10f70947e6fd824355c9f16de0c0b92ec16b4fcc58fac0f",
+      "0ac36d579819a09c631ee186eaf8f118867f1718ccca6a4a06cfea93f36e952c"
+    ]
+  },
+  {
+    "question": "What is Multi-grid plots in Seaborn, and when should I use it?",
+    "library": "Seaborn",
+    "submodule": "Multi-grid plots",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "0ac36d579819a09c631ee186eaf8f118867f1718ccca6a4a06cfea93f36e952c",
+      "7b1b62883605b2f1126c379169be90538feb14300e58567462aaa039694b1ec5",
+      "ada532694e5de164cb5f075bed25c2718b70daaa3add7bdc8a9b30d96fcc56e9",
+      "7d6f030dbbd63ce5862e0b13ac822fa99d9c6a09c47bc5bc378f088e20304c88",
+      "d30f97ed05795a5fd278042fa651c0439221d248f60630b167b5099290f97a7d"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Themes in Seaborn?",
+    "library": "Seaborn",
+    "submodule": "Themes",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "9071bf61522292b6a3a78e184c08984156735b3e88f093f4b86ba09504a091bc",
+      "1aa9b3441e7b2c1dd8fdc59c834a7e87ea32241beddb29a88a44bf5aff2ddd83",
+      "773e97e61fa95c4bee4342cd1a79aa3d91ecfae21424f45be67e8d8a761fcc1d"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Styling in Seaborn?",
+    "library": "Seaborn",
+    "submodule": "Styling",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "9071bf61522292b6a3a78e184c08984156735b3e88f093f4b86ba09504a091bc",
+      "1aa9b3441e7b2c1dd8fdc59c834a7e87ea32241beddb29a88a44bf5aff2ddd83",
+      "773e97e61fa95c4bee4342cd1a79aa3d91ecfae21424f45be67e8d8a761fcc1d"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Distribution plots in Seaborn?",
+    "library": "Seaborn",
+    "submodule": "Distribution plots",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "7d6f030dbbd63ce5862e0b13ac822fa99d9c6a09c47bc5bc378f088e20304c88",
+      "0ac36d579819a09c631ee186eaf8f118867f1718ccca6a4a06cfea93f36e952c",
+      "9577a4f4132b44fba10f70947e6fd824355c9f16de0c0b92ec16b4fcc58fac0f",
+      "d30f97ed05795a5fd278042fa651c0439221d248f60630b167b5099290f97a7d",
+      "c00b64937fdad9b3f5e56d9b9108cf2d8985f76e2a04fe509f14e0884feca4b1"
+    ]
+  },
+  {
+    "question": "What is OLS in Statsmodels, and when should I use it?",
+    "library": "Statsmodels",
+    "submodule": "OLS",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "fe32f596f7ea9f8de9e967e4eae2240623644c015057e5a9bb0bd96b864a7d5a",
+      "a457996506012e471a59bd580ffb771cecc2781a00b1bb61c28ce6e8b1747810",
+      "f6395ea7d870e68141e2e4a220cfbf60845b51170e8a82a4e9353c45d96518d5",
+      "bb5d44135f44fa4c1d33818dd8d40d4a910fc6c960a9eefbb1d99486b90f8a78",
+      "b0c4d8f50b083384493f9dd8904b7cd6209b46c003bf90387d7a8ae88b2d76c8"
+    ]
+  },
+  {
+    "question": "What is Time series in Statsmodels, and when should I use it?",
+    "library": "Statsmodels",
+    "submodule": "Time series",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "5fa109b8181e7097e5cb728fb152d4b6818e33b6b2ffecce6835197d67669f4c",
+      "a04f970aecd4717a00eb5ce8f2a324c26c752541c84a466924f77c54d9f809b4",
+      "c1a70ac5687628b7e14c06affe82d16d195eb6140bc834fc77ca357bca604222",
+      "6db5ca438fb8920fc7ef16bbacab79178867f67f10d25e129e5cda329d931520",
+      "61b0c31d5da6639ae7c12ec220e26d516a195b2390c04f02feddc005e3077ff3"
+    ]
+  },
+  {
+    "question": "What is Generalized linear models in Statsmodels, and when should I use it?",
+    "library": "Statsmodels",
+    "submodule": "Generalized linear models",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "f367ba1a95c935c424a76ae9b2947e430127aa978dccf70046693e6c42cc37df",
+      "272f212b5b397e1da8eb0346fc4fb82df51043e20d97a7f37e6e2a072d6d9e31",
+      "b0c4d8f50b083384493f9dd8904b7cd6209b46c003bf90387d7a8ae88b2d76c8",
+      "7778ab96194669adf41d9af00518b4fe60b441d0844c6c784b19ff02d0880f08",
+      "c60bda2fda5ea0ee109149352ed5bba87b714009472481f232c4b50ff6302867"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Discrete models in Statsmodels?",
+    "library": "Statsmodels",
+    "submodule": "Discrete models",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "272f212b5b397e1da8eb0346fc4fb82df51043e20d97a7f37e6e2a072d6d9e31",
+      "6e26d4671f5d099661cef98617b53194508260a5bfa214842be0dfd07bf63f2d",
+      "7a1ea62dd8e03cde57a264ee20db8fcb94f8186101e5d17efe86b354fe666afe",
+      "7602c61648b370a13448cfbd2080a53cf58fbf4f600a907de28671a97dc78cd5",
+      "a457996506012e471a59bd580ffb771cecc2781a00b1bb61c28ce6e8b1747810"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Diagnostics in Statsmodels?",
+    "library": "Statsmodels",
+    "submodule": "Diagnostics",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "a457996506012e471a59bd580ffb771cecc2781a00b1bb61c28ce6e8b1747810",
+      "b0c4d8f50b083384493f9dd8904b7cd6209b46c003bf90387d7a8ae88b2d76c8",
+      "c60bda2fda5ea0ee109149352ed5bba87b714009472481f232c4b50ff6302867",
+      "6c32f6f8c76f64cd770901416f762a4ce08c1952d9b775073ebf09bf2d659b52"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in GLS in Statsmodels?",
+    "library": "Statsmodels",
+    "submodule": "GLS",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "b0c4d8f50b083384493f9dd8904b7cd6209b46c003bf90387d7a8ae88b2d76c8"
+    ]
+  },
+  {
+    "question": "What is Widgets in Streamlit, and when should I use it?",
+    "library": "Streamlit",
+    "submodule": "Widgets",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "aa557ba9b76e3b23c04dc005074bf6bbaa91493e6732ff5e9ce84849984df925",
+      "88e560db7ab26ff551fa96654b65258429d7c60b95836c412d724eefdc18f9cd",
+      "2e410593120e483c714498bddcf898e721b776bf69ced1207968626904edb339",
+      "7de08f3810a5d90e0bb19315f65f64efc3a765a809622abd305677e27608f13e",
+      "17fa2a6df41447e652edb7d1c498a4e26b94991b9b37762cde439e8cc90b965a"
+    ]
+  },
+  {
+    "question": "What is Widgets in Streamlit, and when should I use it?",
+    "library": "Streamlit",
+    "submodule": "Widgets",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "aa557ba9b76e3b23c04dc005074bf6bbaa91493e6732ff5e9ce84849984df925",
+      "88e560db7ab26ff551fa96654b65258429d7c60b95836c412d724eefdc18f9cd",
+      "2e410593120e483c714498bddcf898e721b776bf69ced1207968626904edb339",
+      "7de08f3810a5d90e0bb19315f65f64efc3a765a809622abd305677e27608f13e",
+      "17fa2a6df41447e652edb7d1c498a4e26b94991b9b37762cde439e8cc90b965a"
+    ]
+  },
+  {
+    "question": "What is Widgets in Streamlit, and when should I use it?",
+    "library": "Streamlit",
+    "submodule": "Widgets",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "aa557ba9b76e3b23c04dc005074bf6bbaa91493e6732ff5e9ce84849984df925",
+      "88e560db7ab26ff551fa96654b65258429d7c60b95836c412d724eefdc18f9cd",
+      "2e410593120e483c714498bddcf898e721b776bf69ced1207968626904edb339",
+      "7de08f3810a5d90e0bb19315f65f64efc3a765a809622abd305677e27608f13e",
+      "17fa2a6df41447e652edb7d1c498a4e26b94991b9b37762cde439e8cc90b965a"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Configuration in Streamlit?",
+    "library": "Streamlit",
+    "submodule": "Configuration",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "78637dc3ce46fa8352a6a779d32ebd327a82723cd52c9fee185811322d447c35",
+      "8754d5d360d30048247b5323a154aeaed7b1e91579dbadc2689ad8832c4216e9",
+      "0949f498d30b50086fcd018a0fcfeb0b93dba19b297840760336bb7e47cb4ae7",
+      "91505a52c8b0be14b6195d48628477b732f04b5a4edab6f34dcf2fda5ed1147b"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Configuration in Streamlit?",
+    "library": "Streamlit",
+    "submodule": "Configuration",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "78637dc3ce46fa8352a6a779d32ebd327a82723cd52c9fee185811322d447c35",
+      "8754d5d360d30048247b5323a154aeaed7b1e91579dbadc2689ad8832c4216e9",
+      "0949f498d30b50086fcd018a0fcfeb0b93dba19b297840760336bb7e47cb4ae7",
+      "91505a52c8b0be14b6195d48628477b732f04b5a4edab6f34dcf2fda5ed1147b"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Configuration in Streamlit?",
+    "library": "Streamlit",
+    "submodule": "Configuration",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "78637dc3ce46fa8352a6a779d32ebd327a82723cd52c9fee185811322d447c35",
+      "8754d5d360d30048247b5323a154aeaed7b1e91579dbadc2689ad8832c4216e9",
+      "0949f498d30b50086fcd018a0fcfeb0b93dba19b297840760336bb7e47cb4ae7",
+      "91505a52c8b0be14b6195d48628477b732f04b5a4edab6f34dcf2fda5ed1147b"
+    ]
+  },
+  {
+    "question": "What is tf.keras in TensorFlow, and when should I use it?",
+    "library": "TensorFlow",
+    "submodule": "tf.keras",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "8907b2699f75aca4c6bd0d47a02a4f8abb1bc5e2f8ed677c884b54223c03d847",
+      "3a9457935d976e6ef16674dd4861d214ed71a0f570e6129696958f04d651c0e5",
+      "2fb7268169ee266109dddee25f979bba24e802acff70446db688c90db05628f1",
+      "cb5a4b4b6e699b82eb1646a7b739079d1754f98c965eadee56dda0a30dc66c9e",
+      "9f397ed67e0ae44cda0dbd07280f1591b4c1b7b77a728ac73862d1418bc62050"
+    ]
+  },
+  {
+    "question": "What is tf.keras in TensorFlow, and when should I use it?",
+    "library": "TensorFlow",
+    "submodule": "tf.keras",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "8907b2699f75aca4c6bd0d47a02a4f8abb1bc5e2f8ed677c884b54223c03d847",
+      "3a9457935d976e6ef16674dd4861d214ed71a0f570e6129696958f04d651c0e5",
+      "2fb7268169ee266109dddee25f979bba24e802acff70446db688c90db05628f1",
+      "cb5a4b4b6e699b82eb1646a7b739079d1754f98c965eadee56dda0a30dc66c9e",
+      "9f397ed67e0ae44cda0dbd07280f1591b4c1b7b77a728ac73862d1418bc62050"
+    ]
+  },
+  {
+    "question": "What is tf.keras in TensorFlow, and when should I use it?",
+    "library": "TensorFlow",
+    "submodule": "tf.keras",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "8907b2699f75aca4c6bd0d47a02a4f8abb1bc5e2f8ed677c884b54223c03d847",
+      "3a9457935d976e6ef16674dd4861d214ed71a0f570e6129696958f04d651c0e5",
+      "2fb7268169ee266109dddee25f979bba24e802acff70446db688c90db05628f1",
+      "cb5a4b4b6e699b82eb1646a7b739079d1754f98c965eadee56dda0a30dc66c9e",
+      "9f397ed67e0ae44cda0dbd07280f1591b4c1b7b77a728ac73862d1418bc62050"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in tf.io in TensorFlow?",
+    "library": "TensorFlow",
+    "submodule": "tf.io",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "8907b2699f75aca4c6bd0d47a02a4f8abb1bc5e2f8ed677c884b54223c03d847"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in tf.io in TensorFlow?",
+    "library": "TensorFlow",
+    "submodule": "tf.io",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "8907b2699f75aca4c6bd0d47a02a4f8abb1bc5e2f8ed677c884b54223c03d847"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in tf.io in TensorFlow?",
+    "library": "TensorFlow",
+    "submodule": "tf.io",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "8907b2699f75aca4c6bd0d47a02a4f8abb1bc5e2f8ed677c884b54223c03d847"
+    ]
+  },
+  {
+    "question": "What is Transformers in Transformers, and when should I use it?",
+    "library": "Transformers",
+    "submodule": "Transformers",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "ceee728670834b00a58e8586286804242304fd811760c3604b5d99e1369fdc76",
+      "c8cc8c8b311bfe265cc439a0bec529cf468cf8b436a07ecec28940bfe902ece3",
+      "4636303fa4736b73df1923bb19a52faf830b32d16436e2df2ec68c32f5e5e02d",
+      "e386aa7fb41134204e2d3ecfc65b21ba4fcae67b41043aecdc326d3cba61bbb0",
+      "747f37f3785f184b70497400385db82c1231c2159d6b708f22c1e89c55193c67"
+    ]
+  },
+  {
+    "question": "What is Transformers in Transformers, and when should I use it?",
+    "library": "Transformers",
+    "submodule": "Transformers",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "ceee728670834b00a58e8586286804242304fd811760c3604b5d99e1369fdc76",
+      "c8cc8c8b311bfe265cc439a0bec529cf468cf8b436a07ecec28940bfe902ece3",
+      "4636303fa4736b73df1923bb19a52faf830b32d16436e2df2ec68c32f5e5e02d",
+      "e386aa7fb41134204e2d3ecfc65b21ba4fcae67b41043aecdc326d3cba61bbb0",
+      "747f37f3785f184b70497400385db82c1231c2159d6b708f22c1e89c55193c67"
+    ]
+  },
+  {
+    "question": "What is Transformers in Transformers, and when should I use it?",
+    "library": "Transformers",
+    "submodule": "Transformers",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "ceee728670834b00a58e8586286804242304fd811760c3604b5d99e1369fdc76",
+      "c8cc8c8b311bfe265cc439a0bec529cf468cf8b436a07ecec28940bfe902ece3",
+      "4636303fa4736b73df1923bb19a52faf830b32d16436e2df2ec68c32f5e5e02d",
+      "e386aa7fb41134204e2d3ecfc65b21ba4fcae67b41043aecdc326d3cba61bbb0",
+      "747f37f3785f184b70497400385db82c1231c2159d6b708f22c1e89c55193c67"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Model outputs in Transformers?",
+    "library": "Transformers",
+    "submodule": "Model outputs",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "d1152d614eb0a2ef50248d63ad66f9090912ecd3633df3c7ea3ec8f1d6d8f3d0",
+      "c401c7ae70d82e0ad8709444923186d897bda5a9ec6eac10369c11ffa89473b4",
+      "49f13b641d465fc556cc33117caa3614e15482799765aae085f00f31b79fbe58",
+      "c607cd48256f574162b884be9a5d0caff4943fe82e0a05f9fef1e2b169bff555",
+      "7d4ab02362b1e201e47cca780f86702213e4ac6e98411689cbf6ef04b27ccd83"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Model outputs in Transformers?",
+    "library": "Transformers",
+    "submodule": "Model outputs",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "d1152d614eb0a2ef50248d63ad66f9090912ecd3633df3c7ea3ec8f1d6d8f3d0",
+      "c401c7ae70d82e0ad8709444923186d897bda5a9ec6eac10369c11ffa89473b4",
+      "49f13b641d465fc556cc33117caa3614e15482799765aae085f00f31b79fbe58",
+      "c607cd48256f574162b884be9a5d0caff4943fe82e0a05f9fef1e2b169bff555",
+      "7d4ab02362b1e201e47cca780f86702213e4ac6e98411689cbf6ef04b27ccd83"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Model outputs in Transformers?",
+    "library": "Transformers",
+    "submodule": "Model outputs",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "d1152d614eb0a2ef50248d63ad66f9090912ecd3633df3c7ea3ec8f1d6d8f3d0",
+      "c401c7ae70d82e0ad8709444923186d897bda5a9ec6eac10369c11ffa89473b4",
+      "49f13b641d465fc556cc33117caa3614e15482799765aae085f00f31b79fbe58",
+      "c607cd48256f574162b884be9a5d0caff4943fe82e0a05f9fef1e2b169bff555",
+      "7d4ab02362b1e201e47cca780f86702213e4ac6e98411689cbf6ef04b27ccd83"
+    ]
+  },
+  {
+    "question": "What is Fixtures in pytest, and when should I use it?",
+    "library": "pytest",
+    "submodule": "Fixtures",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "637a3832c6d31fc18263b8676a3275c0bac20db484043757bffc612de902fa9b",
+      "137e6e87ce41f805c8d12e3a901c23cf8baa189e4cdb74524ecf5c7827ca6602",
+      "9ccb705ac945accfcc67461ba7daa27ddc4463634d55ff4e1d4e34f4029ffff0",
+      "cf5870b3508cdd5c7c31afdaaf6659713ab76511efe904fb9aadd3eea1f24513",
+      "53dd49287a323732e7d3b6071332e4a35e2a9f5a775ca5fa59e0d8679f3be4f9"
+    ]
+  },
+  {
+    "question": "What is Fixtures in pytest, and when should I use it?",
+    "library": "pytest",
+    "submodule": "Fixtures",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "637a3832c6d31fc18263b8676a3275c0bac20db484043757bffc612de902fa9b",
+      "137e6e87ce41f805c8d12e3a901c23cf8baa189e4cdb74524ecf5c7827ca6602",
+      "9ccb705ac945accfcc67461ba7daa27ddc4463634d55ff4e1d4e34f4029ffff0",
+      "cf5870b3508cdd5c7c31afdaaf6659713ab76511efe904fb9aadd3eea1f24513",
+      "53dd49287a323732e7d3b6071332e4a35e2a9f5a775ca5fa59e0d8679f3be4f9"
+    ]
+  },
+  {
+    "question": "What is Fixtures in pytest, and when should I use it?",
+    "library": "pytest",
+    "submodule": "Fixtures",
+    "expected_section": "Overview",
+    "relevant_chunk_ids": [
+      "637a3832c6d31fc18263b8676a3275c0bac20db484043757bffc612de902fa9b",
+      "137e6e87ce41f805c8d12e3a901c23cf8baa189e4cdb74524ecf5c7827ca6602",
+      "9ccb705ac945accfcc67461ba7daa27ddc4463634d55ff4e1d4e34f4029ffff0",
+      "cf5870b3508cdd5c7c31afdaaf6659713ab76511efe904fb9aadd3eea1f24513",
+      "53dd49287a323732e7d3b6071332e4a35e2a9f5a775ca5fa59e0d8679f3be4f9"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Configuration in pytest?",
+    "library": "pytest",
+    "submodule": "Configuration",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "1c2c0a1de5e09dbd2779c9989172813d7089b43dbfe5013f56d610f44f6dd1c9",
+      "21b5ac18a93f75881f2ca4e07a81b35d05fe99c7a6dad2a18edbb4d65d16358d",
+      "51165a66d40d152fdea550cd5d116ad670f3a00b905e87202042585f7ced8c82",
+      "4d0c3f58ba2cc89f56e30087eb3a5dea1945a2252a4c8e507f9799be05a6f84b",
+      "a135995a5810b23c516fbb725177297b62c630d5e9adca50f230d3e5b916d54f"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Configuration in pytest?",
+    "library": "pytest",
+    "submodule": "Configuration",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "1c2c0a1de5e09dbd2779c9989172813d7089b43dbfe5013f56d610f44f6dd1c9",
+      "21b5ac18a93f75881f2ca4e07a81b35d05fe99c7a6dad2a18edbb4d65d16358d",
+      "51165a66d40d152fdea550cd5d116ad670f3a00b905e87202042585f7ced8c82",
+      "4d0c3f58ba2cc89f56e30087eb3a5dea1945a2252a4c8e507f9799be05a6f84b",
+      "a135995a5810b23c516fbb725177297b62c630d5e9adca50f230d3e5b916d54f"
+    ]
+  },
+  {
+    "question": "How do I troubleshoot or diagnose problems in Configuration in pytest?",
+    "library": "pytest",
+    "submodule": "Configuration",
+    "expected_section": "Troubleshooting",
+    "relevant_chunk_ids": [
+      "1c2c0a1de5e09dbd2779c9989172813d7089b43dbfe5013f56d610f44f6dd1c9",
+      "21b5ac18a93f75881f2ca4e07a81b35d05fe99c7a6dad2a18edbb4d65d16358d",
+      "51165a66d40d152fdea550cd5d116ad670f3a00b905e87202042585f7ced8c82",
+      "4d0c3f58ba2cc89f56e30087eb3a5dea1945a2252a4c8e507f9799be05a6f84b",
+      "a135995a5810b23c516fbb725177297b62c630d5e9adca50f230d3e5b916d54f"
+    ]
+  }
+]

@@ -26,6 +26,7 @@ data/raw/*
 data/processed/*
 data/evaluation/*
 !data/evaluation/retrieval_questions.json
+!data/evaluation/relevance_labels.json
 !data/**/.gitkeep
 
 # Editors and OS
