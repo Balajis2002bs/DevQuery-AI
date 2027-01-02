@@ -10,6 +10,7 @@ from devquery_ai.generation.prompts import (
     validate_citations,
 )
 from devquery_ai.ingestion.models import DocumentChunk
+from devquery_ai.observability import traceable_operation
 from devquery_ai.retrieval.reranker import ChunkReranker
 from devquery_ai.retrieval.retriever import SemanticRetriever
 
@@ -52,6 +53,7 @@ class RAGChain:
                 unique.append(chunk.source_url)
         return unique
 
+    @traceable_operation("rag_generation", run_type="llm")
     def _generate(self, prompt: object) -> str:
         if self.llm is None:
             raise GenerationError("No language model is configured")
@@ -178,6 +180,7 @@ class RAGChain:
     def _insufficient_context(self, chunks: list[DocumentChunk]) -> bool:
         return sum(len(chunk.text.strip()) for chunk in chunks) < self.min_context_chars
 
+    @traceable_operation("rag_answer", run_type="chain")
     def answer(
         self,
         question: str,
@@ -254,6 +257,7 @@ class RAGChain:
 
         return RAGResult(validate_citations(generated, sources), sources, chunks)
 
+    @traceable_operation(name="RAG.answer_from_context")
     def answer_from_context(self, question: str, chunks: list[DocumentChunk]) -> RAGResult:
         """Generate from already-retrieved and reranked context."""
         if not question or not question.strip():

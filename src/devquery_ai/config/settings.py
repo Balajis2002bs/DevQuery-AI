@@ -47,6 +47,11 @@ class Settings(BaseSettings):
     embedding_retry_attempts: int = 5
     llm_timeout_seconds: float = 60.0
 
+    langsmith_tracing: bool = False
+    langsmith_api_key: str | None = None
+    langsmith_project: str = "devquery-ai"
+    langsmith_endpoint: str | None = None
+
 
 @lru_cache
 def get_settings() -> Settings:

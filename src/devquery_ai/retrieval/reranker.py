@@ -1,4 +1,5 @@
 from devquery_ai.ingestion.models import DocumentChunk
+from devquery_ai.observability import traceable_operation
 
 
 class ChunkReranker:
@@ -21,6 +22,7 @@ class ChunkReranker:
             or chunk.distance <= self.distance_threshold
         ]
 
+    @traceable_operation("rerank_chunks", run_type="retriever")
     def rerank(
         self,
         query: str,

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from devquery_ai.ingestion.models import DocumentChunk
+from devquery_ai.observability import traceable_operation
 from devquery_ai.retrieval.bm25 import BM25Retriever, tokenize
 
 
@@ -71,6 +72,7 @@ class SemanticRetriever:
         selected.extend(deferred[: max(0, limit - len(selected))])
         return selected
 
+    @traceable_operation("semantic_retrieval", run_type="retriever")
     def retrieve(
         self,
         query: str,

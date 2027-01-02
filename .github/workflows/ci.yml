@@ -199,6 +199,45 @@ jobs:
             kill "$(cat uvicorn.pid)" || true
           fi
 
+  phase-7-observability:
+    name: "Phase 7 - Observability and testing"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --group dev
+
+      - name: Run critical test suite
+        run: |
+          uv run pytest -q \
+            tests/test_settings.py \
+            tests/test_health.py \
+            tests/test_ingestion_pipeline.py \
+            tests/test_hybrid_retrieval.py \
+            tests/test_phase4_rag.py \
+            tests/test_phase5_api.py \
+            tests/test_phase5_retrieval_workflow.py \
+            tests/test_phase6_metrics.py \
+            tests/test_evaluation_dataset.py \
+            tests/test_observability.py \
+            --junitxml=test-results-phase7.xml
+
+      - name: Run Ruff lint
+        run: uv run ruff check src tests
+
   full-suite:
     name: Full test suite gate
     needs:
@@ -208,6 +247,7 @@ jobs:
       - phase-3-indexing
       - phase-4-rag
       - phase-5-api-ui
+      - phase-7-observability
     runs-on: ubuntu-latest
 
     steps:

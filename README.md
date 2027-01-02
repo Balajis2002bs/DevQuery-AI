@@ -2,7 +2,7 @@
 
 > An intelligent technical documentation assistant powered by Retrieval-Augmented Generation (RAG).
 
-**Project status:** Phase 5 ✅ complete; API and UI available
+**Project status:** Phase 7 ✅ complete; API, UI, evaluation, and observability available
 
 ## Development Setup
 
@@ -50,6 +50,10 @@ uv run devquery-ui
 ```
 
 API documentation is available at `http://127.0.0.1:8000/docs` while the server is running. The health endpoint is available at `http://127.0.0.1:8000/health`.
+
+### LangSmith tracing
+
+Set `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY`, and `LANGSMITH_PROJECT` in `.env` to trace retrieval, reranking, prompt construction, model calls, and RAG fallbacks. Leave tracing disabled in local or CI environments where no LangSmith key is configured. Traces include structured retrieval and generation logs for low-confidence and insufficient-context outcomes.
 
 ### OpenRouter setup
 

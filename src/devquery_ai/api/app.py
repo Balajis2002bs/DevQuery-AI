@@ -7,9 +7,11 @@ from devquery_ai.api.routes import router
 from devquery_ai.config.logging import configure_logging
 from devquery_ai.config.settings import get_settings
 from devquery_ai.exceptions import ConfigurationError, ProviderError, VectorStoreError
+from devquery_ai.observability import configure_langsmith
 
 settings = get_settings()
 configure_logging(settings.log_level)
+configure_langsmith(settings)
 
 app = FastAPI(
     title=settings.app_name,
